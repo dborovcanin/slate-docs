@@ -286,6 +286,10 @@ any number of them. Each line is one statement:
 | `min budget`, `max budget` | The smallest and largest value, as written in its note |
 | `count` | How many notes the search found |
 | `count budget` | How many of them have a `budget` |
+| `where budget > 500 EUR` | Nothing; only notes it keeps count for the other lines |
+| `table title, budget, due` | One row per note, drawn under the block |
+| `sort budget desc` | The table's order |
+| `limit 10` | How many rows the table shows (50 unless set, at most 500) |
 | `// a comment` | Nothing; blank lines are fine too |
 
 - `from` comes first, once per block. It takes the same search as the
@@ -297,6 +301,131 @@ any number of them. Each line is one statement:
   `from has:budget` totals every budget you have written down.
 - Variable names work as in the note: case does not matter and spaces are
   allowed (`avg nights out`).
+
+### Notes as records
+
+Give notes a few [variables](#variables) and a query block treats them like
+rows of a database: filter them, total them and list them. Say each project
+note holds lines like these:
+
+```text
+# Website redesign
+
+status := "active"
+owner := "Ana"
+due := 2026-12-04
+spent := 34h
+done := no
+```
+
+**What is due this week**, still open, soonest first:
+
+````markdown
+```query
+from #project
+where done = no
+where due <= today + 7 days
+table title, owner, due
+sort due
+```
+````
+
+```text
+from #project → 2 of 5 notes kept
+…
+title            │ owner │ due
+─────────────────┼───────┼───────────
+Website redesign │ Ana   │ 2026-12-04
+Tax return       │ Marko │ 2026-12-06
+```
+
+Tomorrow the list follows the calendar on its own: `today` moves at midnight.
+
+**Totals for active projects only**:
+
+````markdown
+```query
+from #project
+where status = "active"
+sum spent
+max due
+count
+```
+````
+
+```text
+sum spent → 160 h
+max due → 2027-02-01
+count → 3
+```
+
+**A reading list**: the three books finished last that you rated 4 or more,
+with their average length:
+
+````markdown
+```query
+from #book
+where rating >= 4
+table title, author, pages, finished
+sort finished desc
+limit 3
+avg pages
+```
+````
+
+```text
+title      │ author           │ pages │ finished
+───────────┼──────────────────┼───────┼───────────
+Piranesi   │ Susanna Clarke   │ 245   │ 2026-11-28
+The Hobbit │ J. R. R. Tolkien │ 310   │ 2026-11-12
+Dune       │ Frank Herbert    │ 412   │ 2026-10-02
+```
+
+**Everything one person owns**, whatever it is tagged: `has:` finds every
+note that defines the variable.
+
+````markdown
+```query
+from has:owner
+where owner = "Ana"
+table title, status, spent
+sort spent desc
+```
+````
+
+```text
+title            │ status  │ spent
+─────────────────┼─────────┼──────
+Website redesign │ active  │ 34 h
+Office move      │ blocked │ 12 h
+```
+
+How the lines work:
+
+- `where <variable> <comparison> <value>` keeps the notes whose variable
+  compares so: `=`, `!=`, `<`, `<=`, `>`, `>=`. The value is anything a
+  variable can hold: `500 EUR`, `"active"`, `yes`, `2026-12-24`,
+  `today + 7 days`. Several `where` lines must all hold, and every other
+  line of the block, `count` too, sees only the notes they keep. The `from`
+  line then says `2 of 5 notes kept`.
+- A note without the variable never matches a `where` on it, so
+  `where done = no` skips notes that have no `done` at all.
+- Units convert (`where budget > 5000 g` keeps `6 kg`). Text and true or
+  false compare with `=` and `!=` only. A value of another unit or kind is
+  simply not equal; comparing it with `<` or `>` is a problem the `where`
+  line names, such as `budget does not compare with 5 m: Lisbon has 120 kg`.
+- `table` takes variables and the built-in columns `title`, `tags`,
+  `collections`, `created` and `modified`. Cells show values as their notes
+  show them: text without quotes, dates in your date format.
+- `sort` orders by any column, `desc` for largest first; units convert, and
+  notes without the value come last. Without `sort`, rows keep the order the
+  notes were created in.
+- The terminal app draws as many rows as fit the window, then
+  `… 12 more rows`; the rows hide while the cursor is inside the block, so
+  you can edit it. The desktop app shows the row count on the `table` line.
+- One row per note: put each variable on its own line in the note. A table
+  row inside a note with two assignments, such as
+  `| budget := 500 | status := "active" |`, defines neither.
 
 ### Which values are read
 
@@ -393,6 +522,13 @@ A line that cannot be answered shows why, beside it:
 | `values have incompatible units: Porto has 3 m` | The values cannot be added or compared; the note named is the first whose unit does not fit |
 | `dates cannot be added up; use min or max` | `sum` or `avg` of a variable holding dates |
 | `text and true or false cannot be added up` | `sum` or `avg` of a variable holding text or true or false |
+| `where needs a comparison, as in where budget > 500` | A `where` line without `=`, `!=`, `<`, `<=`, `>` or `>=` |
+| `500 zorks cannot be read` | The value after the comparison is not one a variable could hold |
+| `text and true or false compare with = or != only` | `<` or `>` on text or true or false |
+| `budget does not compare with 5 m: Lisbon has 120 kg` | A `<` or `>` against a value of another unit or kind |
+| `a where line cannot be answered` | Every other line, while a `where` line has a problem |
+| `sort needs a table line`, `limit needs a table line` | `sort` or `limit` without `table` |
+| `limit takes a number from 1 to 500` | A `limit` out of range |
 
 ## Turning features off per note
 

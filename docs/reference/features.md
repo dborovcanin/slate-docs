@@ -590,7 +590,7 @@ today + 1 week             → 2026-12-08
 
 - `today` (any case) is the local date; a variable named `today` takes its place. Results using it, also in other notes and query blocks, update after midnight while the app is open.
 
-- Dates are written `YYYY-MM-DD`, or as `[editor] date_format` says when it is day, month and four-digit year joined by `.`, `/` or `-` (`%d.%m.%Y` reads `24.12.2026`; a trailing separator such as `%d.%m.%Y.` is allowed; a year first joined by `-`, as in `%Y-%d-%m`, reads as ISO only, since `2026-05-06` would read two ways). A date that does not exist (`2026-31-02`) has no value and the problem names the spellings that work; it is never read as a subtraction. Results show in `date_format` (`%d %b %Y` shows `24 Dec 2026` too; `YYYY-MM-DD` only when no format is set or it cannot be written): on lines, table cells, query blocks and `K`. Values stay `YYYY-MM-DD` inside, so other notes and query blocks compare them exactly. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (`+ 36h`, `+ 1 month`) and adding, multiplying or mixing dates with clock times give no result.
+- Dates are written `YYYY-MM-DD`, or as `[editor] date_format` says when it is day, month and four-digit year joined by `.`, `/` or `-` (`%d.%m.%Y` reads `24.12.2026`; a trailing separator such as `%d.%m.%Y.` is allowed; a year first joined by `-`, as in `%Y-%d-%m`, is read and shown as ISO, since `2026-05-06` would read two ways). A date that does not exist (`2026-31-02`) has no value and the problem names the spellings that work; it is never read as a subtraction. Results show in `date_format` (`%d %b %Y` shows `24 Dec 2026` too; `YYYY-MM-DD` only when no format is set or it cannot be written): on lines, table cells, query blocks and `K`. Values stay `YYYY-MM-DD` inside, so other notes and query blocks compare them exactly. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (`+ 36h`, `+ 1 month`) and adding, multiplying or mixing dates with clock times give no result.
 - In a table, a reference to a cell holding a date, typed (also as results show it, `02 Dec 2026`) or computed, reads the date: `:=(.,1) + 1 day`, `:=(.,2) - (.,1)`. Other cells are read as their number.
 - `due := 2026-12-24` holds the date and is offered to other notes (`[[id]].due - start`) and to query blocks, where `min` and `max` work and `sum` / `avg` say dates cannot be added up.
 - A variable assigned a date in another spelling (`12/24/2026` with the default format) has no value, and the problem names the spellings that work.
@@ -635,6 +635,7 @@ A fenced `query` block totals a variable over the notes a search matches:
 ````markdown
 ```query
 from #trip AND coll:"2026"
+where budget > 500 EUR
 sum budget
 avg nights
 max budget
@@ -642,8 +643,29 @@ count
 ```
 ````
 
+A block can also list the notes as rows, here the unfinished projects due within a week:
+
+````markdown
+```query
+from #project
+where done = no
+where due <= today + 7 days
+table title, owner, due
+sort due
+```
+````
+
+```text
+title            │ owner │ due
+─────────────────┼───────┼───────────
+Website redesign │ Ana   │ 2026-12-04
+Tax return       │ Marko │ 2026-12-06
+```
+
 - `from` takes a search as in `Ctrl+P` and comes first. Bare words are refused there (they match titles loosely); use `title:` or `#`.
+- `where <name> <op> <value>` keeps only the notes whose variable compares so: `=`, `!=`, `<`, `<=`, `>`, `>=`, as in `where budget > 500 EUR`, `where status = "active"`, `where done = yes`, `where due < today + 7 days`. The value is read as a variable assigned it would be. Several `where` lines must all hold, and narrow every statement of the block, `count` included; a note without the variable never matches. Units convert; text and true or false compare with `=` and `!=` only; a value of another kind or unit is unequal, and ordering against one is an error naming the note (`budget does not compare with 5 m: Lisbon has 120 kg`). The `from` line then says how many notes were kept (`3 of 12 notes kept`), a `where` line shows only its problem, and `K` on it lists the notes it kept.
 - `sum`, `avg`, `min` and `max` take a variable name; `count` counts the matching notes, `count <name>` those that define the variable. Notes without it are skipped. `//` starts a comment line.
+- `table <columns>` lists one row per note that counts (after `where`), drawn under the block while the cursor is outside it: variables by name, and the built-in `title`, `tags`, `collections`, `created` and `modified`, each cell shown as its line shows it (text without quotes, dates in `date_format`). `sort <column> [asc|desc]` orders the rows (units converted; values that do not compare with the rest next, notes without the value last); `limit N` (1–500, default 50) cuts them. The `table` line says `first 50 of 120 rows`. One `table`, `sort` and `limit` line each; `sort` and `limit` need a `table` line. The terminal app draws at most the rows that fit the window, then `… N more rows`; the desktop app shows the row count on the `table` line.
 - Units and currencies convert (`120 kg` and `30000 g` sum to `150 kg`); values that cannot be added, such as kilograms and euros, show an error naming the first note at fault (`values have incompatible units: Porto has 3 m`) instead of a total.
 - Answers are ghosts beside each line, never written into the note. The `from` line shows how many notes were read, such as `12 notes, 2 protected skipped`. The note holding the block, encrypted notes and file-backed notes are never read; with `contains:` the line says `protected notes not searched`. At most 5,000 notes are read, by ID, and the line then shows `first 5,000 of N notes`. Until the first answer arrives it shows `loading…`, and `, refreshing` while a newer one is read; the activity indicator says `Answering queries` meanwhile.
 - Blocks on screen are answered on a worker, 300 ms after you stop editing them, and again when another note changes. Both the `math` and `cross_note` modules must be on.
@@ -653,6 +675,7 @@ count
 
 Markdown tables align as you type, and the cursor moves by cell.
 
+- In the terminal app, rows draw their pipes as box lines, the cursor's row included while moving in Normal mode; the row you type in shows its `|` pipes. A row's formulas show beside it while the cursor is on it.
 - Formula cells start with `:=`: `:=sum_col()`, `:=avg_row() * 2`, `:=tax_rate * subtotal`, `:=(1,2) + (2,2)` (1-based data-row references). `.` means the formula's own row or column, with an optional offset: `:=(.,2) * (.,3)` multiplies two cells of the same row, `:=(.-1,.) + (.,4)` keeps a running total. Such a formula reads the same in every row. To copy a formula, select cells with `Shift+Arrows` from it and press `Ctrl+D` (down) or `Ctrl+R` (right); in the desktop app you can also drag the dot on the focused cell's corner, as in a spreadsheet. Numbered references move with each copy: `:=(4,2)-(3,2)` filled one row down becomes `:=(5,2)-(4,2)`; `.` references are kept as written, and `$` pins a number so fills keep it: `:=(.,2) * ($1,$4)` always reads cell (1,4). A filled date continues as a series, a day per row or column, kept in its own format: `03. November 2026.`, `2026-11-03`, `3.11.2026.`, `3 Nov 2026` and `November 3, 2026` are recognised.
 - Helpers: `sum_row()`, `sum_col()`, `avg_row()`, `avg_col()`. Typing a helper name in a formula cell (`sum`, `avg_`) offers them in the autocomplete popup, with matching variables after.
 - Reference errors render as `!ERROR#out_of_bounds`, `!ERROR#non_numeric`, `!ERROR#self_reference`, `!ERROR#cycle`.
