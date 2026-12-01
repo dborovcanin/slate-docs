@@ -807,6 +807,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#notes-as-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes as records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#which-values-are-read" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1946,6 +1957,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#notes-as-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notes as records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#which-values-are-read" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2340,6 +2362,22 @@ any number of them. Each line is one statement:</p>
 <td>How many of them have a <code>budget</code></td>
 </tr>
 <tr>
+<td><code>where budget &gt; 500 EUR</code></td>
+<td>Nothing; only notes it keeps count for the other lines</td>
+</tr>
+<tr>
+<td><code>table title, budget, due</code></td>
+<td>One row per note, drawn under the block</td>
+</tr>
+<tr>
+<td><code>sort budget desc</code></td>
+<td>The table's order</td>
+</tr>
+<tr>
+<td><code>limit 10</code></td>
+<td>How many rows the table shows (50 unless set, at most 500)</td>
+</tr>
+<tr>
 <td><code>// a comment</code></td>
 <td>Nothing; blank lines are fine too</td>
 </tr>
@@ -2355,6 +2393,106 @@ any number of them. Each line is one statement:</p>
   <code>from has:budget</code> totals every budget you have written down.</li>
 <li>Variable names work as in the note: case does not matter and spaces are
   allowed (<code>avg nights out</code>).</li>
+</ul>
+<h3 id="notes-as-records">Notes as records<a class="headerlink" href="#notes-as-records" title="Permanent link">&para;</a></h3>
+<p>Give notes a few <a href="#variables">variables</a> and a query block treats them like
+rows of a database: filter them, total them and list them. Say each project
+note holds lines like these:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a># Website redesign
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>status := "active"
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>owner := "Ana"
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>due := 2026-12-04
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>spent := 34h
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>done := no
+</code></pre></div>
+<p><strong>What is due this week</strong>, still open, soonest first:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="sb">```query</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="s">from #project</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="s">where done = no</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s">where due &lt;= today + 7 days</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s">table title, owner, due</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="s">sort due</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="sb">```</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>from #project → 2 of 5 notes kept
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>…
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>title            │ owner │ due
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>─────────────────┼───────┼───────────
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>Website redesign │ Ana   │ 2026-12-04
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>Tax return       │ Marko │ 2026-12-06
+</code></pre></div>
+<p>Tomorrow the list follows the calendar on its own: <code>today</code> moves at midnight.</p>
+<p><strong>Totals for active projects only</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="sb">```query</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="s">from #project</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="s">where status = "active"</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="s">sum spent</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="s">max due</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="s">count</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="sb">```</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sum spent → 160 h
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>max due → 2027-02-01
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>count → 3
+</code></pre></div>
+<p><strong>A reading list</strong>: the three books finished last that you rated 4 or more,
+with their average length:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="sb">```query</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="s">from #book</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="s">where rating &gt;= 4</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="s">table title, author, pages, finished</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="s">sort finished desc</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="s">limit 3</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="s">avg pages</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="sb">```</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>title      │ author           │ pages │ finished
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>───────────┼──────────────────┼───────┼───────────
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>Piranesi   │ Susanna Clarke   │ 245   │ 2026-11-28
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>The Hobbit │ J. R. R. Tolkien │ 310   │ 2026-11-12
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>Dune       │ Frank Herbert    │ 412   │ 2026-10-02
+</code></pre></div>
+<p><strong>Everything one person owns</strong>, whatever it is tagged: <code>has:</code> finds every
+note that defines the variable.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="sb">```query</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="s">from has:owner</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="s">where owner = "Ana"</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="s">table title, status, spent</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="s">sort spent desc</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="sb">```</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>title            │ status  │ spent
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>─────────────────┼─────────┼──────
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>Website redesign │ active  │ 34 h
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>Office move      │ blocked │ 12 h
+</code></pre></div>
+<p>How the lines work:</p>
+<ul>
+<li><code>where &lt;variable&gt; &lt;comparison&gt; &lt;value&gt;</code> keeps the notes whose variable
+  compares so: <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>. The value is anything a
+  variable can hold: <code>500 EUR</code>, <code>"active"</code>, <code>yes</code>, <code>2026-12-24</code>,
+  <code>today + 7 days</code>. Several <code>where</code> lines must all hold, and every other
+  line of the block, <code>count</code> too, sees only the notes they keep. The <code>from</code>
+  line then says <code>2 of 5 notes kept</code>.</li>
+<li>A note without the variable never matches a <code>where</code> on it, so
+  <code>where done = no</code> skips notes that have no <code>done</code> at all.</li>
+<li>Units convert (<code>where budget &gt; 5000 g</code> keeps <code>6 kg</code>). Text and true or
+  false compare with <code>=</code> and <code>!=</code> only. A value of another unit or kind is
+  simply not equal; comparing it with <code>&lt;</code> or <code>&gt;</code> is a problem the <code>where</code>
+  line names, such as <code>budget does not compare with 5 m: Lisbon has 120 kg</code>.</li>
+<li><code>table</code> takes variables and the built-in columns <code>title</code>, <code>tags</code>,
+  <code>collections</code>, <code>created</code> and <code>modified</code>. Cells show values as their notes
+  show them: text without quotes, dates in your date format.</li>
+<li><code>sort</code> orders by any column, <code>desc</code> for largest first; units convert, and
+  notes without the value come last. Without <code>sort</code>, rows keep the order the
+  notes were created in.</li>
+<li>The terminal app draws as many rows as fit the window, then
+  <code>… 12 more rows</code>; the rows hide while the cursor is inside the block, so
+  you can edit it. The desktop app shows the row count on the <code>table</code> line.</li>
+<li>One row per note: put each variable on its own line in the note. A table
+  row inside a note with two assignments, such as
+  <code>| budget := 500 | status := "active" |</code>, defines neither.</li>
 </ul>
 <h3 id="which-values-are-read">Which values are read<a class="headerlink" href="#which-values-are-read" title="Permanent link">&para;</a></h3>
 <p>Each note found contributes its variables as that note works them out,
@@ -2380,14 +2518,14 @@ note has it the line says so.</p>
 <p>Put the cursor on a statement and press <code>K</code> in vim mode, run <code>:inspect</code>, or
 choose <strong>Calc → Inspect result</strong>. Once the notes are read, a panel lists
 them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sum budget          = values have incompatible units: Trip Rome has 3 kg
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Trip Lisbon                                   120 EUR
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Trip Porto                                    300 USD
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>unit does not fit (1)
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Trip Rome                                       3 kg
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>without budget (1)
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>Trip Faro
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>4 notes
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sum budget          = values have incompatible units: Trip Rome has 3 kg
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>Trip Lisbon                                   120 EUR
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>Trip Porto                                    300 USD
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>unit does not fit (1)
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>Trip Rome                                       3 kg
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>without budget (1)
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>Trip Faro
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>4 notes
 </code></pre></div>
 <ul>
 <li>The notes that count come first, largest first (smallest first for
@@ -2483,6 +2621,34 @@ them:</p>
 <tr>
 <td><code>text and true or false cannot be added up</code></td>
 <td><code>sum</code> or <code>avg</code> of a variable holding text or true or false</td>
+</tr>
+<tr>
+<td><code>where needs a comparison, as in where budget &gt; 500</code></td>
+<td>A <code>where</code> line without <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code> or <code>&gt;=</code></td>
+</tr>
+<tr>
+<td><code>500 zorks cannot be read</code></td>
+<td>The value after the comparison is not one a variable could hold</td>
+</tr>
+<tr>
+<td><code>text and true or false compare with = or != only</code></td>
+<td><code>&lt;</code> or <code>&gt;</code> on text or true or false</td>
+</tr>
+<tr>
+<td><code>budget does not compare with 5 m: Lisbon has 120 kg</code></td>
+<td>A <code>&lt;</code> or <code>&gt;</code> against a value of another unit or kind</td>
+</tr>
+<tr>
+<td><code>a where line cannot be answered</code></td>
+<td>Every other line, while a <code>where</code> line has a problem</td>
+</tr>
+<tr>
+<td><code>sort needs a table line</code>, <code>limit needs a table line</code></td>
+<td><code>sort</code> or <code>limit</code> without <code>table</code></td>
+</tr>
+<tr>
+<td><code>limit takes a number from 1 to 500</code></td>
+<td>A <code>limit</code> out of range</td>
 </tr>
 </tbody>
 </table>
