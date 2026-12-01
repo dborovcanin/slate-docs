@@ -336,8 +336,11 @@ Trip Faro
 4 notes
 ```
 
-- The notes that count come first, largest first within each unit, then
-  the notes whose unit does not fit and the notes without the variable.
+- The notes that count come first, largest first (smallest first for
+  `min`) with units converted, so `30000 g` lists above `2 kg`; dates, text
+  and true or false are ordered as `min` and `max` compare them. Then come
+  the notes whose value does not fit the rest, such as `3 kg` among dates,
+  and the notes without the variable.
   Up to 200 notes are listed of each kind (50 without the variable), then a
   count of the rest.
 - On `count` or the `from` line the panel lists the matching notes.
