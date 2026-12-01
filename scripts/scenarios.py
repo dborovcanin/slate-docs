@@ -227,6 +227,30 @@ def query(s):
     s.stop("query")
 
 
+def records(s):
+    """Filter projects by an invoice each note works out, then list the
+    largest as a table.
+
+    Reads the `#qf-project` notes `slate/crates/app-core/examples/query_fixture.rs`
+    adds (`invoice := hours * rate`, in several currencies).
+    """
+    s.gui(GUI)
+    new_note(s, "Big invoices")
+    s.record("records")
+    s.wait(0.8)
+    s.type("```query\n", delay=60, pause=0.4)
+    s.type("from #qf-project\n", delay=45, pause=0.8)
+    s.type("where invoice > 30000 EUR\n", delay=45, pause=1.0)
+    s.type("table title, hours, invoice\n", delay=45, pause=0.8)
+    s.type("sort invoice desc\n", delay=45, pause=0.6)
+    s.type("limit 8\n", delay=45, pause=0.6)
+    s.type("count\n", delay=45, pause=0.8)
+    s.type("```", delay=60, pause=0.6)
+    # Below the block the rows appear.
+    s.key("Return", pause=4.0)
+    s.stop("records")
+
+
 def links(s):
     """Insert a wiki link from completion, follow it, and return."""
     s.gui(GUI)
@@ -787,6 +811,7 @@ SCENARIOS = {
     "variables": variables,
     "cross-note": cross_note,
     "query": query,
+    "records": records,
     "tables": tables,
     "table-fill": table_fill,
     "search": search,

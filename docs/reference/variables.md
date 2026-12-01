@@ -19,6 +19,8 @@ Variable names:
 - case-insensitive
 - may include ASCII letters, digits, underscore, and spaces
 - internal spaces are normalized (multiple spaces collapse)
+- `true`, `false`, `yes`, `no`, `on` and `off` are values, never names
+- one assignment per line; a table row holding two assignment cells defines neither
 
 ## Scope and precedence
 
@@ -92,6 +94,31 @@ as for plain numbers.
 Cross-note references (`[[ID]].name`) read the same value, unit included:
 `[[ID]].budget * 2` gives `240 kg`. Durations cross notes too; clock times
 (`start := 09:10`) stay within their note.
+
+## Dates, text and true or false
+
+```text
+due := 2026-12-24          a date (or in `[editor] date_format`)
+due - today                → 23 days (on 2026-12-01)
+status := "active"         text, at most 200 characters
+done := yes                true or false: true, yes, on / false, no, off
+```
+
+- Dates are kept ISO and shown in `date_format`; date − date is days, date ±
+  whole days or weeks is a date. A spelling that is not a date the app reads
+  (`12/24/2026` with the default format) has no value, never a division.
+- Text and true or false are values to read, not to calculate with:
+  `copy := status` holds `"active"`, `status + 1` has no value.
+- Inside quotes nothing is a variable reference: `label := "x marks"` holds
+  that text even with an `x` defined.
+
+## Fields across notes
+
+Every variable is also a field other notes can find: `has:<name>` in a search
+lists the notes that define it, and query blocks filter (`where`), total and
+list them (`table`, `sort`, `limit`); see `features.md` (Totals across notes).
+Notes are indexed by the names they assign, read from their text without
+evaluating it; protected notes have no fields.
 
 ## Error handling
 

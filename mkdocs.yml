@@ -104,6 +104,7 @@ nav:
           - writing.md
       - Working with numbers:
           - calculations.md
+          - records.md
           - tables.md
       - Finding and connecting:
           - links-and-graph.md
