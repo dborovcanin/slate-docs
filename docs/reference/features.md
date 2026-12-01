@@ -662,10 +662,40 @@ Website redesign │ Ana   │ 2026-12-04
 Tax return       │ Marko │ 2026-12-06
 ```
 
+More blocks over the same kind of notes:
+
+````markdown
+```query
+from #project
+where status = "active"
+sum spent          → 160 h
+max due            → 2027-02-01
+count              → 3
+```
+
+```query
+from #book
+where rating >= 4
+table title, author, pages, finished
+sort finished desc
+limit 3
+avg pages          → 322.3333333333
+```
+
+```query
+from has:owner
+where owner = "Ana"
+table title, status, spent
+sort spent desc
+```
+````
+
+The first totals active projects only; the second lists the three books finished last that were rated 4 or more; the third lists everything one person owns, whatever it is tagged, since `has:` finds every note defining the variable.
+
 - `from` takes a search as in `Ctrl+P` and comes first. Bare words are refused there (they match titles loosely); use `title:` or `#`.
 - `where <name> <op> <value>` keeps only the notes whose variable compares so: `=`, `!=`, `<`, `<=`, `>`, `>=`, as in `where budget > 500 EUR`, `where status = "active"`, `where done = yes`, `where due < today + 7 days`. The value is read as a variable assigned it would be. Several `where` lines must all hold, and narrow every statement of the block, `count` included; a note without the variable never matches. Units convert; text and true or false compare with `=` and `!=` only; a value of another kind or unit is unequal, and ordering against one is an error naming the note (`budget does not compare with 5 m: Lisbon has 120 kg`). The `from` line then says how many notes were kept (`3 of 12 notes kept`), a `where` line shows only its problem, and `K` on it lists the notes it kept.
 - `sum`, `avg`, `min` and `max` take a variable name; `count` counts the matching notes, `count <name>` those that define the variable. Notes without it are skipped. `//` starts a comment line.
-- `table <columns>` lists one row per note that counts (after `where`), drawn under the block while the cursor is outside it: variables by name, and the built-in `title`, `tags`, `collections`, `created` and `modified`, each cell shown as its line shows it (text without quotes, dates in `date_format`). `sort <column> [asc|desc]` orders the rows (units converted; values that do not compare with the rest next, notes without the value last); `limit N` (1–500, default 50) cuts them. The `table` line says `first 50 of 120 rows`. One `table`, `sort` and `limit` line each; `sort` and `limit` need a `table` line. The terminal app draws at most the rows that fit the window, then `… N more rows`; the desktop app shows the row count on the `table` line.
+- `table <columns>` lists one row per note that counts (after `where`), drawn under the block while the cursor is outside it: variables by name, and the built-in `title`, `tags`, `collections`, `created` and `modified`, each cell shown as its line shows it (text without quotes, dates in `date_format`). `sort <column> [asc|desc]` orders the rows (units converted; values that do not compare with the rest next, notes without the value last); `limit N` (1–500, default 50) cuts them. The `table` line says `first 50 of 120 rows`. One `table`, `sort` and `limit` line each; `sort` and `limit` need a `table` line. Both apps draw the rows under the block; the terminal app draws at most what fits the window, then `… N more rows`.
 - Units and currencies convert (`120 kg` and `30000 g` sum to `150 kg`); values that cannot be added, such as kilograms and euros, show an error naming the first note at fault (`values have incompatible units: Porto has 3 m`) instead of a total.
 - Answers are ghosts beside each line, never written into the note. The `from` line shows how many notes were read, such as `12 notes, 2 protected skipped`. The note holding the block, encrypted notes and file-backed notes are never read; with `contains:` the line says `protected notes not searched`. At most 5,000 notes are read, by ID, and the line then shows `first 5,000 of N notes`. Until the first answer arrives it shows `loading…`, and `, refreshing` while a newer one is read; the activity indicator says `Answering queries` meanwhile.
 - Blocks on screen are answered on a worker, 300 ms after you stop editing them, and again when another note changes. Both the `math` and `cross_note` modules must be on.

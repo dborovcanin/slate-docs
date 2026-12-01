@@ -420,9 +420,9 @@ How the lines work:
 - `sort` orders by any column, `desc` for largest first; units convert, and
   notes without the value come last. Without `sort`, rows keep the order the
   notes were created in.
-- The terminal app draws as many rows as fit the window, then
-  `… 12 more rows`; the rows hide while the cursor is inside the block, so
-  you can edit it. The desktop app shows the row count on the `table` line.
+- Both apps draw the rows under the block, and hide them while the cursor
+  is inside it, so you can edit it. The terminal app draws as many rows as
+  fit the window, then `… 12 more rows`.
 - One row per note: put each variable on its own line in the note. A table
   row inside a note with two assignments, such as
   `| budget := 500 | status := "active" |`, defines neither.
