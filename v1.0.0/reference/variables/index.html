@@ -546,6 +546,8 @@
       
         
       
+        
+      
     
     
     
@@ -606,6 +608,34 @@
     
   
     Calculations, variables and currencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../records/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes as records
   
 
     
@@ -1500,6 +1530,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dates-text-and-true-or-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates, text and true or false
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fields-across-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields across notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#error-handling" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1792,6 +1844,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dates-text-and-true-or-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates, text and true or false
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fields-across-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields across notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#error-handling" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1907,6 +1981,8 @@
 <li>case-insensitive</li>
 <li>may include ASCII letters, digits, underscore, and spaces</li>
 <li>internal spaces are normalized (multiple spaces collapse)</li>
+<li><code>true</code>, <code>false</code>, <code>yes</code>, <code>no</code>, <code>on</code> and <code>off</code> are values, never names</li>
+<li>one assignment per line; a table row holding two assignment cells defines neither</li>
 </ul>
 <h2 id="scope-and-precedence">Scope and precedence<a class="headerlink" href="#scope-and-precedence" title="Permanent link">&para;</a></h2>
 <ul>
@@ -1972,6 +2048,27 @@ as for plain numbers.</p>
 <p>Cross-note references (<code>[[ID]].name</code>) read the same value, unit included:
 <code>[[ID]].budget * 2</code> gives <code>240 kg</code>. Durations cross notes too; clock times
 (<code>start := 09:10</code>) stay within their note.</p>
+<h2 id="dates-text-and-true-or-false">Dates, text and true or false<a class="headerlink" href="#dates-text-and-true-or-false" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>due := 2026-12-24          a date (or in `[editor] date_format`)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>due - today                → 23 days (on 2026-12-01)
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>status := "active"         text, at most 200 characters
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>done := yes                true or false: true, yes, on / false, no, off
+</code></pre></div>
+<ul>
+<li>Dates are kept ISO and shown in <code>date_format</code>; date − date is days, date ±
+  whole days or weeks is a date. A spelling that is not a date the app reads
+  (<code>12/24/2026</code> with the default format) has no value, never a division.</li>
+<li>Text and true or false are values to read, not to calculate with:
+  <code>copy := status</code> holds <code>"active"</code>, <code>status + 1</code> has no value.</li>
+<li>Inside quotes nothing is a variable reference: <code>label := "x marks"</code> holds
+  that text even with an <code>x</code> defined.</li>
+</ul>
+<h2 id="fields-across-notes">Fields across notes<a class="headerlink" href="#fields-across-notes" title="Permanent link">&para;</a></h2>
+<p>Every variable is also a field other notes can find: <code>has:&lt;name&gt;</code> in a search
+lists the notes that define it, and query blocks filter (<code>where</code>), total and
+list them (<code>table</code>, <code>sort</code>, <code>limit</code>); see <code>features.md</code> (Totals across notes).
+Notes are indexed by the names they assign, read from their text without
+evaluating it; protected notes have no fields.</p>
 <h2 id="error-handling">Error handling<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h2>
 <ul>
 <li>unresolved variable refs produce no ghost output</li>
@@ -1980,15 +2077,15 @@ as for plain numbers.</p>
 </ul>
 <h2 id="cross-note-variables">Cross-note variables<a class="headerlink" href="#cross-note-variables" title="Permanent link">&para;</a></h2>
 <p>Values exported by one note can be referenced in another using its note ID, as in wiki-links:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>[[ID]].var_name
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[[ID]].var_name
 </code></pre></div>
 <p><code>ID</code> is the note's full ID: its ULID, or <code>daily-YYYY-MM-DD</code> for a daily note. IDs are case-sensitive; the autocomplete inserts them. Variable name rules are identical to note-local variables (case-insensitive, spaces normalized).</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a># Budget note  (ID: 01KP0YD099X9TQENYJQ1SE9X8V)
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>monthly_income := 5000
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a># Goals note
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>[[01KP0YD099X9TQENYJQ1SE9X8V]].monthly_income * 12
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># Budget note  (ID: 01KP0YD099X9TQENYJQ1SE9X8V)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>monthly_income := 5000
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a># Goals note
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>[[01KP0YD099X9TQENYJQ1SE9X8V]].monthly_income * 12
 </code></pre></div>
 <h3 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h3>
 <ul>
