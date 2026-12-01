@@ -38,7 +38,7 @@ Add fields to narrow it down:
 | `#work` or `tag:work` | Tagged `work` |
 | `coll:Work` or `collection:"Work notes"` | In that collection |
 | `contains:"release date"` or `text:` | Whose text contains the phrase |
-| `has:budget` or `has:"due date"` | That define the [variable](calculations.md#variables) (`budget := …`) |
+| `has:budget` or `has:"due date"` | That define the [variable](calculations.md#variables) (`budget := …`); opening one goes to that line |
 | `-#draft`, `NOT title:old` | Without the tag, or not matching |
 | `(#work OR #home) AND -title:draft` | Combinations; `AND` binds tighter than `OR` |
 

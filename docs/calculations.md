@@ -70,9 +70,10 @@ due - today                23 days     (on 1 December 2026)
 today + 1 week             2026-12-08
 ```
 
-- Write dates as `2026-12-24`, or in your `[editor] date_format` when it is
-  day, month and a four-digit year: with `%d.%m.%Y`, `24.12.2026` works too.
-  Results are always written `2026-12-24`.
+- Results show in your `[editor] date_format`: with `%d.%m.%Y`, `due + 3 days`
+  shows `27.12.2026`. Without a format they read `2026-12-27`.
+- Type dates as `2026-12-24`, or in your date format when it is day, month
+  and a four-digit year: with `%d.%m.%Y`, `24.12.2026` works too.
 - `today` is today's date, and results that use it move on at midnight, even
   with the app left open. A variable you name `today` takes its place.
 - Adding two dates, multiplying one, or moving it by part of a day

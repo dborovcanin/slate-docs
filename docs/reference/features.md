@@ -318,7 +318,7 @@ At the end of a note-search input, `Ctrl+Right` completes a field name or a matc
 | `tag:` or `#` | `#work` | Exact tag name, ignoring case |
 | `coll:` or `collection:` | `coll:"Work notes"` | Exact collection name, ignoring case |
 | `contains:`, `text:` or `t:` | `contains:"release date"` | Literal phrase in indexed note text |
-| `has:` | `has:budget`, `has:"due date"` | The note assigns that variable with `:=` (name ignoring case and extra spaces; not in code blocks); protected notes never match |
+| `has:` | `has:budget`, `has:"due date"` | The note assigns that variable with `:=` (name ignoring case and extra spaces; not in code blocks); protected notes never match. A result opens at the definition in effect (the last), unless a `contains:` operand placed it |
 | `AND`, `OR`, `NOT`, `-`, parentheses | `(tag:work OR #home) AND -title:draft` | Boolean combinations; AND binds tighter than OR |
 
 By default, the desktop shows field glyphs, keeping a quoted value's quotes, and the terminal dims typed field prefixes (`tag:`, `title:`, `contains:`, `coll:`). Set `[search] beautiful = false` in `config.toml` to show the literal query without these decorations in both apps. The query language and results stay the same.
@@ -590,7 +590,7 @@ today + 1 week             → 2026-12-08
 
 - `today` (any case) is the local date; a variable named `today` takes its place. Results using it, also in other notes and query blocks, update after midnight while the app is open.
 
-- Dates are written `YYYY-MM-DD`, or as `[editor] date_format` says when it is day, month and four-digit year joined by `.`, `/` or `-` (`%d.%m.%Y` reads `24.12.2026`; a trailing separator such as `%d.%m.%Y.` is allowed). Results and values are always `YYYY-MM-DD`. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (`+ 36h`, `+ 1 month`) and adding, multiplying or mixing dates with clock times give no result.
+- Dates are written `YYYY-MM-DD`, or as `[editor] date_format` says when it is day, month and four-digit year joined by `.`, `/` or `-` (`%d.%m.%Y` reads `24.12.2026`; a trailing separator such as `%d.%m.%Y.` is allowed). Results show in `date_format` (`%d %b %Y` shows `24 Dec 2026` too; `YYYY-MM-DD` only when no format is set or it cannot be written): on lines, table cells, query blocks and `K`. Values stay `YYYY-MM-DD` inside, so other notes and query blocks compare them exactly. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (`+ 36h`, `+ 1 month`) and adding, multiplying or mixing dates with clock times give no result.
 - `due := 2026-12-24` holds the date and is offered to other notes (`[[id]].due - start`) and to query blocks, where `min` and `max` work and `sum` / `avg` say dates cannot be added up.
 - A variable assigned a date in another spelling (`12/24/2026` with the default format) has no value, and the problem names the spellings that work.
 
