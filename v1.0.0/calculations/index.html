@@ -695,6 +695,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#currencies" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -713,6 +724,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#text-and-true-or-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text and true or false
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1806,6 +1834,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#currencies" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1824,6 +1863,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#text-and-true-or-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text and true or false
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2010,8 +2066,11 @@ text stay quiet.</p>
 <p>Arithmetic, percentages, powers and roots, and conversions between units of
 length, weight, volume, time, data and many more all work; the engine is
 <a href="https://github.com/printfn/fend">fend</a>. Calculations also work inside list
-items, checklist items and table cells. Lines that look like dates
-(<code>2026-09-29</code>) are left alone.</p>
+items, checklist items and table cells. A line holding only a date
+(<code>2026-09-29</code>) is left alone; to calculate with dates, see
+<a href="#dates">Dates</a>.</p>
+<p>A number at the start of a line is a number, not list numbering:
+<code>3.5 + 1.25</code> is <code>4.75</code>. Indented, <code>2.1</code> still numbers a nested list item.</p>
 <p><strong>Keep the answer.</strong> Press <code>Tab</code> at the end of a line to write its result
 into the note (<code>1250 * 12</code> becomes <code>1250 * 12 = 15000</code>).</p>
 <p><strong>Add things up.</strong> <code>:sum</code> and <code>:avg</code> total or average the numbers in the
@@ -2028,6 +2087,29 @@ selection (or the whole note), insert the result and copy it.</p>
 </code></pre></div>
 <p>A range is two times joined by <code>-</code> without spaces, and runs past midnight
 when it needs to. Words after a calculation are a label.</p>
+<h2 id="dates">Dates<a class="headerlink" href="#dates" title="Permanent link">&para;</a></h2>
+<p>Dates subtract to a number of days, and move by days or weeks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>due := 2026-12-24
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>start := 2026-12-01
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>due - start                23 days
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>due + 3 days               2026-12-27
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>due - 2 weeks              2026-12-10
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>due - today                23 days     (on 1 December 2026)
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>today + 1 week             2026-12-08
+</code></pre></div>
+<ul>
+<li>Results show in your <code>[editor] date_format</code>: with <code>%d.%m.%Y</code>, <code>due + 3 days</code>
+  shows <code>27.12.2026</code>. Without a format they read <code>2026-12-27</code>.</li>
+<li>Type dates as <code>2026-12-24</code>, or in your date format when it is day, month
+  and a four-digit year: with <code>%d.%m.%Y</code>, <code>24.12.2026</code> works too.</li>
+<li><code>today</code> is today's date, and results that use it move on at midnight, even
+  with the app left open. A variable you name <code>today</code> takes its place.</li>
+<li>Adding two dates, multiplying one, or moving it by part of a day
+  (<code>+ 36h</code>) or by months gives no answer: a date moves by whole days only.</li>
+<li>A date in another spelling, such as <code>12/24/2026</code>, would otherwise be a
+  division, so <code>due := 12/24/2026</code> gives no value and the
+  <a href="#finding-calculation-problems">problem</a> says which spellings work.</li>
+</ul>
 <h2 id="currencies">Currencies<a class="headerlink" href="#currencies" title="Permanent link">&para;</a></h2>
 <p>Convert between currencies the same way you convert units:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Recording</label><label for="__tabbed_2_2">Screenshot</label></div>
@@ -2040,15 +2122,15 @@ when it needs to. Words after a calculation are a label.</p>
 </div>
 </div>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>100 USD to EUR             approx. 90.6621601529 EUR
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>$10 + 5 EUR                $15.51498
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>2000 RSD to EUR            approx. 17.0045908229 EUR
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>45 GBP in JPY              approx. 9503.2658993133 JPY
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>100 USD to EUR             approx. 90.6621601529 EUR
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>$10 + 5 EUR                $15.51498
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>2000 RSD to EUR            approx. 17.0045908229 EUR
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>45 GBP in JPY              approx. 9503.2658993133 JPY
 </code></pre></div>
 <p>Rates come from a small script you point Slate at. The repository includes
 one that fetches about 160 daily rates from open.er-api.com:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[currency]</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">argv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"python3"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/absolute/path/to/slate/scripts/examples/rates.py"</span><span class="p">,</span><span class="w"> </span><span class="s2">"EUR"</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">[currency]</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">argv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"python3"</span><span class="p">,</span><span class="w"> </span><span class="s2">"/absolute/path/to/slate/scripts/examples/rates.py"</span><span class="p">,</span><span class="w"> </span><span class="s2">"EUR"</span><span class="p">]</span>
 </code></pre></div>
 <p>The last argument is your base currency. Slate keeps the last rates on disk,
 so conversions work offline and right from startup; it fetches fresh rates
@@ -2067,13 +2149,13 @@ in the same JSON shape works; see <a href="../reference/scripting/#currency-rate
 </div>
 </div>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>nights := 3
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>hotel := nights * 74                 222
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>flights := 2 * 189.90                379.8
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>food := nights * 2 * 35              210
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>total := hotel + flights + food      811.8
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>total / 2                            405.9
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>in dollars := total EUR to USD       895.41…
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>nights := 3
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>hotel := nights * 74                 222
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>flights := 2 * 189.90                379.8
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>food := nights * 2 * 35              210
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>total := hotel + flights + food      811.8
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>total / 2                            405.9
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>in dollars := total EUR to USD       895.41…
 </code></pre></div>
 <p>Change <code>nights</code> to <code>5</code> and every line that depends on it updates at once.</p>
 <ul>
@@ -2088,6 +2170,28 @@ in the same JSON shape works; see <a href="../reference/scripting/#currency-rate
   it is defined.</li>
 <li>Variables can hold clock times and durations too:
   <code>start := 09:10</code>, <code>lunch := 12:00-12:45</code>, then <code>17:30 - start - lunch</code>.</li>
+<li>They can hold <a href="#dates">dates</a>, text and true or false as well (below), so
+  a note can describe a trip, a book or a project with fields, and
+  <a href="#totals-across-notes">query blocks</a> and <a href="../search/#the-note-switcher"><code>has:</code></a>
+  find them across notes.</li>
+</ul>
+<h3 id="text-and-true-or-false">Text and true or false<a class="headerlink" href="#text-and-true-or-false" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>status := "active"
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>done := yes
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>status                     active
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>done                       true
+</code></pre></div>
+<ul>
+<li>Text goes in double quotes, up to 200 characters; <code>\"</code> writes a quote
+  inside it. A word without quotes is a variable name.</li>
+<li><code>true</code>, <code>yes</code> and <code>on</code> mean true; <code>false</code>, <code>no</code> and <code>off</code> mean false, in
+  any case. Slate shows them as <code>true</code> and <code>false</code>. These six words cannot be
+  variable names.</li>
+<li><code>0</code> and <code>1</code> stay numbers.</li>
+<li>Text and true or false are values to read, not to calculate with:
+  another variable or note can use them (<code>copy := status</code>,
+  <code>[[…]].status</code>), but <code>status + 1</code> has no answer, and the problem says
+  which variable holds text.</li>
 </ul>
 <h2 id="variables-from-other-notes">Variables from other notes<a class="headerlink" href="#variables-from-other-notes" title="Permanent link">&para;</a></h2>
 <p>A note can use a variable defined in another note: a link to the note, a
@@ -2104,8 +2208,8 @@ then type <code>.</code>: Slate lists that note's variables.</p>
 </div>
 </div>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>trips := [[01M7JWK8RMTRJ4X6RC7Y9CYH6E]].total * 3    3299.4
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>monthly := trips / 12                                 274.95
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>trips := [[01M7JWK8RMTRJ4X6RC7Y9CYH6E]].total * 3    3299.4
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>monthly := trips / 12                                 274.95
 </code></pre></div>
 <p>The other note doesn't need to be open. When its variables change, notes that
 use them pick up the new values. <code>Ctrl+]</code> follows the link to the source note
@@ -2116,11 +2220,11 @@ breaks it.</p>
 <p>Put the cursor on a line with a result and press <code>K</code> in vim mode, run
 <code>:inspect</code>, or choose <strong>Calc → Inspect result</strong> in the desktop app. A panel
 shows what the result was computed from:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>total := hours * rate + [[Lisbon trip]].travel     = 4298.7148860085 EUR
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>hours   48         line 4
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>rate    85 EUR     line 3
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>travel  240 USD    Lisbon trip
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>1 EUR = 1.0973 USD · rates of 2026-11-27
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>total := hours * rate + [[Lisbon trip]].travel     = 4298.7148860085 EUR
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>hours   48         line 4
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>rate    85 EUR     line 3
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>travel  240 USD    Lisbon trip
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>1 EUR = 1.0973 USD · rates of 2026-11-27
 </code></pre></div>
 <ul>
 <li>Each variable the line reads, with its value and where it is defined: a
@@ -2189,13 +2293,13 @@ trip note a <code>budget</code>, tag them <code>#trip</code>, and total them in 
 </div>
 </div>
 </div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="sb">```query</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s">from #trip</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="s">sum budget</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s">avg budget</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s">max budget</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s">count</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sb">```query</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s">from #trip</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s">sum budget</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s">avg budget</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s">max budget</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">count</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="sb">```</span>
 </code></pre></div>
 <p>Answers appear beside each line, and the <code>from</code> line says how many notes were
 read (<code>4 notes</code>). Like other calculation results they are never written into
@@ -2247,6 +2351,8 @@ any number of them. Each line is one statement:</p>
   <code>contains:</code>, <code>AND</code>, <code>OR</code>, <code>-</code> and parentheses, for example
   <code>from (#trip OR #weekend) AND coll:"2026" -#cancelled</code>. Plain words are not
   accepted, since they match titles loosely; write <code>title:lisbon</code> instead.</li>
+<li><code>has:</code> finds the notes that define a variable, whatever their tags:
+  <code>from has:budget</code> totals every budget you have written down.</li>
 <li>Variable names work as in the note: case does not matter and spaces are
   allowed (<code>avg nights out</code>).</li>
 </ul>
@@ -2265,20 +2371,23 @@ note has it the line says so.</p>
   a partial total.</li>
 <li><code>min</code> and <code>max</code> compare values after converting them, but show the winner
   as its note writes it, so the smallest of <code>1 kg</code> and <code>300 g</code> reads <code>300 g</code>.</li>
+<li>Dates, text and true or false have a <code>min</code> and <code>max</code> too: the earliest
+  and latest date, text in alphabetical order ignoring case, and <code>false</code>
+  before <code>true</code>. They cannot be added up, so <code>sum</code> and <code>avg</code> say so.</li>
 <li>Results are shown to 10 decimal places, like other calculations.</li>
 </ul>
 <h3 id="which-notes-are-behind-a-total">Which notes are behind a total<a class="headerlink" href="#which-notes-are-behind-a-total" title="Permanent link">&para;</a></h3>
 <p>Put the cursor on a statement and press <code>K</code> in vim mode, run <code>:inspect</code>, or
 choose <strong>Calc → Inspect result</strong>. Once the notes are read, a panel lists
 them:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sum budget          = values have incompatible units: Trip Rome has 3 kg
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>Trip Lisbon                                   120 EUR
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Trip Porto                                    300 USD
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>unit does not fit (1)
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>Trip Rome                                       3 kg
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>without budget (1)
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>Trip Faro
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>4 notes
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sum budget          = values have incompatible units: Trip Rome has 3 kg
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Trip Lisbon                                   120 EUR
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Trip Porto                                    300 USD
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>unit does not fit (1)
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Trip Rome                                       3 kg
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>without budget (1)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>Trip Faro
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>4 notes
 </code></pre></div>
 <ul>
 <li>The notes that count come first, largest first within each unit, then
@@ -2363,6 +2472,14 @@ them:</p>
 <tr>
 <td><code>values have incompatible units: Porto has 3 m</code></td>
 <td>The values cannot be added or compared; the note named is the first whose unit does not fit</td>
+</tr>
+<tr>
+<td><code>dates cannot be added up; use min or max</code></td>
+<td><code>sum</code> or <code>avg</code> of a variable holding dates</td>
+</tr>
+<tr>
+<td><code>text and true or false cannot be added up</code></td>
+<td><code>sum</code> or <code>avg</code> of a variable holding text or true or false</td>
 </tr>
 </tbody>
 </table>

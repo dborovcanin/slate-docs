@@ -2009,7 +2009,7 @@ as for plain numbers.</p>
 <h3 id="scoping-rules">Scoping rules<a class="headerlink" href="#scoping-rules" title="Permanent link">&para;</a></h3>
 <ul>
 <li>only variables assigned with <code>:=</code> are exported; expression results are not</li>
-<li>conversion assignments export their converted value with its unit; clock times are not exported</li>
+<li>conversion assignments export their converted value with its unit; clock times are not exported; dates (<code>YYYY-MM-DD</code>) are exported as written; text is exported quoted (<code>"active"</code>) and booleans as <code>true</code> or <code>false</code></li>
 <li>the consuming note needs <code>math</code>, <code>variables</code> and <code>cross_note</code>; the source must export the variable under its own module configuration</li>
 </ul>
 <h3 id="autocomplete">Autocomplete<a class="headerlink" href="#autocomplete" title="Permanent link">&para;</a></h3>

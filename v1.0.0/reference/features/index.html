@@ -1560,6 +1560,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-and-true-or-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text and true or false
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2319,6 +2341,28 @@
     <span class="md-ellipsis">
       
         Clock times
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-and-true-or-false" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text and true or false
       
     </span>
   </a>
@@ -3215,7 +3259,7 @@ restores the original cursor and scroll position.</p>
 <p>Across notes: <code>Ctrl+P</code> with <code>contains:</code> shows matching snippets; see <a href="#notes-and-switching">Notes and switching</a>.</p>
 <h3 id="queries-across-notes">Queries across notes<a class="headerlink" href="#queries-across-notes" title="Permanent link">&para;</a></h3>
 <p>The note switcher (<code>Ctrl+P</code>), browser note filter (<code>Ctrl+B</code>) and graph search (<code>/</code> in the graph) accept the same query syntax. Enter title, text, tag, and collection terms in the same search bar. The graph searches when you press Enter in the terminal and as you type on the desktop. Plain words in the title switcher and browser keep ordered fuzzy title matching: <code>cat dog</code> looks for those letters in order. <code>cat AND dog</code> checks each word independently.</p>
-<p>At the end of a note-search input, <code>Ctrl+Right</code> completes a field name or a matching tag or collection name. Typing <code>tag:</code>, <code>#</code>, <code>coll:</code> or <code>collection:</code> opens label suggestions immediately, with no minimum prefix length. Up/Down select a suggestion; Tab or Enter accepts it and quotes spaces automatically. Escape dismisses suggestions before closing the search. The TUI also supports Page Up/Down; the GUI supports scrolling the suggestions. Labels are fetched in pages of 100, with eight visible rows, and typing fetches matches for the new prefix. An exact label leaves Enter available to open a note.</p>
+<p>At the end of a note-search input, <code>Ctrl+Right</code> completes a field name or a matching tag, collection or variable name. Typing <code>tag:</code>, <code>#</code>, <code>coll:</code>, <code>collection:</code> or <code>has:</code> opens label suggestions immediately (for <code>has:</code>, the variables unprotected notes assign), with no minimum prefix length. Up/Down select a suggestion; Tab or Enter accepts it and quotes spaces automatically. Escape dismisses suggestions before closing the search. The TUI also supports Page Up/Down; the GUI supports scrolling the suggestions. Labels are fetched in pages of 100, with eight visible rows, and typing fetches matches for the new prefix. An exact label leaves Enter available to open a note.</p>
 <table>
 <thead>
 <tr>
@@ -3246,6 +3290,11 @@ restores the original cursor and scroll position.</p>
 <td>Literal phrase in indexed note text</td>
 </tr>
 <tr>
+<td><code>has:</code></td>
+<td><code>has:budget</code>, <code>has:"due date"</code></td>
+<td>The note assigns that variable with <code>:=</code> (name ignoring case and extra spaces; not in code blocks); protected notes never match. A result opens at the definition in effect (the last), unless a <code>contains:</code> operand placed it</td>
+</tr>
+<tr>
 <td><code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>-</code>, parentheses</td>
 <td><code>(tag:work OR #home) AND -title:draft</code></td>
 <td>Boolean combinations; AND binds tighter than OR</td>
@@ -3254,7 +3303,7 @@ restores the original cursor and scroll position.</p>
 </table>
 <p>By default, the desktop shows field glyphs, keeping a quoted value's quotes, and the terminal dims typed field prefixes (<code>tag:</code>, <code>title:</code>, <code>contains:</code>, <code>coll:</code>). Set <code>[search] beautiful = false</code> in <code>config.toml</code> to show the literal query without these decorations in both apps. The query language and results stay the same.</p>
 <p>Operator words are case-insensitive, so <code>and</code>, <code>or</code> and <code>not</code> work like their uppercase forms. Spaces between terms mean AND, and redundant whitespace is ignored while evaluating the query. Double quotes keep spaces inside a value; <code>\"</code> and <code>\\</code> escape a quote and backslash, inside quotes or not, so <code>contains:say\"hi\"</code> ranks notes holding <code>say"hi"</code> first. The index keeps only words, so punctuation alone, such as <code>contains:\"</code>, matches nothing. In search fields of both apps, typing <code>"</code> after a field prefix such as <code>contains:</code> inserts a closed pair with the cursor inside, typing <code>"</code> at a closing quote steps over it, and Backspace inside an empty pair removes both; other text fields type quotes as they are. Multiple tags selected with the browser's <code>T</code> control become <code>tag:</code> terms joined with AND in the effective query. Collection scope still applies alongside the query.</p>
-<p>In note lists, bare title matches rank by fuzzy score, <code>contains:</code> matches by full-text relevance, and field-only queries show newer notes first. The index ignores punctuation, so <code>contains:```diagram</code> also matches a bare <code>diagram</code>; notes holding the literal text rank first among the 512 most relevant matches. A better match outranks a pin: notes with the literal text or whole word come first, pinned ones leading, then the other pinned matches, then the rest, each by relevance; when no match is better, pins simply lead. These levels come before relevance, so while a word is unfinished a note that mentions it once as a whole word ranks above a note full of longer words that begin with it; finishing the word with a space drops those prefix-only matches. Graph match cycling follows link degree. <code>contains:</code> reads only unprotected notes; a protected note can still match by its title, tags or collections. Consequently, <code>-contains:secret</code> includes protected notes because their bodies are absent from the index. Parse errors show a position and leave the previous result list visible. Bare words match titles in every search view, including the terminal's <code>Ctrl+P</code> picker, the browser's <code>Ctrl+F</code> view, sidebar search, and MCP <code>search_notes</code>. An unfinished <code>contains:rel</code> matches indexed words beginning with <code>rel</code>, and among the 512 most relevant, notes holding the whole word <code>rel</code> rank first; a space or a following query term finishes the word and requires an exact match. In <code>Ctrl+P</code> in both apps, Enter (or Tab without a suggestion) moves from the query to the results with the best match picked, and a second Enter opens it, even while a word is unfinished; Up from the first result, Tab or Esc return to the query, and typing edits it again. In the terminal browser's <code>Ctrl+F</code> view, Enter finishes the word. Quotes (<code>contains:"rel"</code>) also require an exact token. Quoted bare text such as <code>"cat dog"</code> matches that literal title phrase, while <code>cat dog</code> keeps ordered fuzzy matching. Snippet and matching-line views include only unprotected notes.</p>
+<p>In note lists, bare title matches rank by fuzzy score, <code>contains:</code> matches by full-text relevance, and field-only queries show newer notes first. The index ignores punctuation, so <code>contains:```diagram</code> also matches a bare <code>diagram</code>; notes holding the literal text rank first among the 512 most relevant matches. A better match outranks a pin: notes with the literal text or whole word come first, pinned ones leading, then the other pinned matches, then the rest, each by relevance; when no match is better, pins simply lead. These levels come before relevance, so while a word is unfinished a note that mentions it once as a whole word ranks above a note full of longer words that begin with it; finishing the word with a space drops those prefix-only matches. Graph match cycling follows link degree. <code>contains:</code> reads only unprotected notes; a protected note can still match by its title, tags or collections. Consequently, <code>-contains:secret</code> includes protected notes because their bodies are absent from the index. Parse errors show a position and leave the previous result list visible. Bare words match titles in every search view, including the terminal's <code>Ctrl+P</code> picker, the browser's <code>Ctrl+F</code> view, sidebar search, and MCP <code>search_notes</code>. An unfinished <code>contains:rel</code> matches indexed words beginning with <code>rel</code>, and among the 512 most relevant, notes holding the whole word <code>rel</code> rank first; a space or a following query term finishes the word and requires an exact match. In <code>Ctrl+P</code> in both apps, Enter (or Tab without a suggestion) moves from the query to the results with the best match picked, and a second Enter opens it, even while a word is unfinished; Up from the first result or Tab returns to the query, typing edits it again, and Esc closes the menu from either. In the terminal browser's <code>Ctrl+F</code> view, Enter finishes the word. Quotes (<code>contains:"rel"</code>) also require an exact token. Quoted bare text such as <code>"cat dog"</code> matches that literal title phrase, while <code>cat dog</code> keeps ordered fuzzy matching. Snippet and matching-line views include only unprotected notes.</p>
 <h2 id="wiki-links">Wiki links<a class="headerlink" href="#wiki-links" title="Permanent link">&para;</a></h2>
 <p>Syntax: <code>[[ID]]</code>, <code>[[ID#Heading]]</code>, <code>[[ID|Title]]</code>, <code>[[ID#Heading|Title]]</code>. <code>ID</code> is the exact full target note ID (ULID or <code>daily-YYYY-MM-DD</code>), inserted by autocomplete. IDs are case-sensitive; short prefixes do not resolve. Heading and title do not change target identity.</p>
 <ul>
@@ -3560,7 +3609,7 @@ longer a diagram) is refused and the canvas reloads.</p>
 <ul>
 <li>Arithmetic, percentages, unit conversions and everything <a href="https://github.com/printfn/fend">fend</a> evaluates.</li>
 <li>Works on plain lines, list/checklist bodies, and table formula cells.</li>
-<li>Date-like lines (<code>2026-09-29</code>, <code>29.09.2026</code>, <code>09/29/2026</code>) are ignored.</li>
+<li>A line holding only a date (<code>2026-09-29</code>, <code>29.09.2026</code>, <code>09/29/2026</code>) shows no result; dates in calculations are below.</li>
 <li>Clock times and ranges, see below.</li>
 <li>Large notes compute only the visible region and fill values in off the input thread.</li>
 </ul>
@@ -3608,10 +3657,43 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <li>A variable holding a duration (<code>lunch := 45min</code>, <code>work := 09:10-17:30</code>) keeps it as a duration and is offered to other notes and query blocks; one holding a clock time (<code>start := 09:10</code>) is not offered to other notes yet.</li>
 <li><code>:sum</code> / <code>:avg</code> do not add up ranges yet.</li>
 </ul>
+<h3 id="dates">Dates<a class="headerlink" href="#dates" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>due := 2026-12-24
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>start := 2026-12-01
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>due - start                → 23 days
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>due + 3 days               → 2026-12-27
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>due - 2 weeks              → 2026-12-10
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>(due - start) to weeks     → approx. 3.2857142857 weeks
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>due - today                → 23 days (on 2026-12-01)
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>today + 1 week             → 2026-12-08
+</code></pre></div>
+<ul>
+<li>
+<p><code>today</code> (any case) is the local date; a variable named <code>today</code> takes its place. Results using it, also in other notes and query blocks, update after midnight while the app is open.</p>
+</li>
+<li>
+<p>Dates are written <code>YYYY-MM-DD</code>, or as <code>[editor] date_format</code> says when it is day, month and four-digit year joined by <code>.</code>, <code>/</code> or <code>-</code> (<code>%d.%m.%Y</code> reads <code>24.12.2026</code>; a trailing separator such as <code>%d.%m.%Y.</code> is allowed). Results show in <code>date_format</code> (<code>%d %b %Y</code> shows <code>24 Dec 2026</code> too; <code>YYYY-MM-DD</code> only when no format is set or it cannot be written): on lines, table cells, query blocks and <code>K</code>. Values stay <code>YYYY-MM-DD</code> inside, so other notes and query blocks compare them exactly. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (<code>+ 36h</code>, <code>+ 1 month</code>) and adding, multiplying or mixing dates with clock times give no result.</p>
+</li>
+<li><code>due := 2026-12-24</code> holds the date and is offered to other notes (<code>[[id]].due - start</code>) and to query blocks, where <code>min</code> and <code>max</code> work and <code>sum</code> / <code>avg</code> say dates cannot be added up.</li>
+<li>A variable assigned a date in another spelling (<code>12/24/2026</code> with the default format) has no value, and the problem names the spellings that work.</li>
+</ul>
+<h3 id="text-and-true-or-false">Text and true or false<a class="headerlink" href="#text-and-true-or-false" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>status := "active"
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>done := yes
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>status                     → active
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>copy := status             → active
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>done                       → true
+</code></pre></div>
+<ul>
+<li>Text is written in double quotes, at most 200 characters; <code>\"</code> writes a quote and <code>\\</code> a backslash. A line shows it without quotes. An unquoted word is a variable name.</li>
+<li><code>true</code>, <code>yes</code> and <code>on</code> are true; <code>false</code>, <code>no</code> and <code>off</code> are false, whole and in any case. They are stored and shown as <code>true</code> or <code>false</code>, and cannot name variables.</li>
+<li><code>0</code> and <code>1</code> stay numbers.</li>
+<li>Text and true or false are values, not numbers: a variable holds one, another variable or note can read it (<code>[[id]].status</code>), and query blocks find their <code>min</code> and <code>max</code> (text ignoring case, <code>false</code> before <code>true</code>), but any calculation with them (<code>status + 1</code>, <code>not(done)</code>) has no result, and the problem says which variable is text or true or false.</li>
+</ul>
 <h2 id="variables-and-cross-note-variables">Variables and cross-note variables<a class="headerlink" href="#variables-and-cross-note-variables" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Assign with <code>name := expression</code>; reference by name anywhere in the note. Names are case-insensitive and may contain spaces.</li>
-<li>Dependents update as definitions change; values keep their unit, currency or duration (<code>len := 3 m to km</code> holds <code>0.003 km</code>).</li>
+<li>Dependents update as definitions change; values keep their unit, currency or duration (<code>len := 3 m to km</code> holds <code>0.003 km</code>), and ten decimals.</li>
 <li><code>gd</code> (Normal) on a variable jumps to its definition (the last assignment, the one in effect). On <code>[[id]].name</code> it opens the other note at that definition.</li>
 <li><code>]e</code> / <code>[e</code> (Normal) or <code>:problem next</code> / <code>:problem previous</code> (<code>:pn</code> / <code>:pp</code>) go to the next or previous line whose calculation failed, wrapping around the note, and the status bar says why: <code>x cannot be calculated</code>, <code>a depends on itself</code>, <code>b has no value</code>, <code>price is not a number</code>, <code>linked note not found: [[id]]</code> or <code>Costs does not define nope</code>, with <code>(2 of 5)</code>. The note is evaluated once on a worker when first asked, then again only after it, the calc settings or other notes' values change. A line that is plain text to calc, such as <code>5 kg + 3 m</code>, is not counted. On a failed line, <code>K</code> or <code>:inspect</code> shows the same reasons. The desktop app also has <strong>Calc → Next / Previous calc problem</strong>.</li>
 <li><code>K</code> (Normal, off a link) or <code>:inspect</code> on a line with a result shows what it was computed from: each variable it reads with its value and where it is defined (a line of this note, or another note for <code>[[id]].name</code>), and the exchange rates used when more than one currency is involved. <code>Enter</code> (or a click, in the desktop app) jumps to the selected definition; <code>Esc</code> closes. The desktop app also has <strong>Calc → Inspect result</strong>.</li>
@@ -3643,19 +3725,19 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <p>Full rules: <a href="../variables/">Variables Specification</a>.</p>
 <h3 id="totals-across-notes">Totals across notes<a class="headerlink" href="#totals-across-notes" title="Permanent link">&para;</a></h3>
 <p>A fenced <code>query</code> block totals a variable over the notes a search matches:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="sb">```query</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="s">from #trip AND coll:"2026"</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="s">sum budget</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="s">avg nights</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="s">max budget</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="s">count</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="sb">```query</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s">from #trip AND coll:"2026"</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s">sum budget</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s">avg nights</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s">max budget</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="s">count</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="sb">```</span>
 </code></pre></div>
 <ul>
 <li><code>from</code> takes a search as in <code>Ctrl+P</code> and comes first. Bare words are refused there (they match titles loosely); use <code>title:</code> or <code>#</code>.</li>
 <li><code>sum</code>, <code>avg</code>, <code>min</code> and <code>max</code> take a variable name; <code>count</code> counts the matching notes, <code>count &lt;name&gt;</code> those that define the variable. Notes without it are skipped. <code>//</code> starts a comment line.</li>
 <li>Units and currencies convert (<code>120 kg</code> and <code>30000 g</code> sum to <code>150 kg</code>); values that cannot be added, such as kilograms and euros, show an error naming the first note at fault (<code>values have incompatible units: Porto has 3 m</code>) instead of a total.</li>
-<li>Answers are ghosts beside each line, never written into the note. The <code>from</code> line shows how many notes were read, such as <code>12 notes, 2 protected skipped</code>. The note holding the block, encrypted notes and file-backed notes are never read; with <code>contains:</code> the line says <code>protected notes not searched</code>. At most 5,000 notes are read, by ID, and the line then shows <code>first 5,000 of N notes</code>.</li>
+<li>Answers are ghosts beside each line, never written into the note. The <code>from</code> line shows how many notes were read, such as <code>12 notes, 2 protected skipped</code>. The note holding the block, encrypted notes and file-backed notes are never read; with <code>contains:</code> the line says <code>protected notes not searched</code>. At most 5,000 notes are read, by ID, and the line then shows <code>first 5,000 of N notes</code>. Until the first answer arrives it shows <code>loading…</code>, and <code>, refreshing</code> while a newer one is read; the activity indicator says <code>Answering queries</code> meanwhile.</li>
 <li>Blocks on screen are answered on a worker, 300 ms after you stop editing them, and again when another note changes. Both the <code>math</code> and <code>cross_note</code> modules must be on.</li>
 <li><code>K</code> (Normal) or <code>:inspect</code> on a statement lists the notes behind it, read on a worker: each with its value, largest first within each unit, then notes whose unit does not fit and notes without the variable (200 and 50 listed at most). On <code>count</code> or the <code>from</code> line it lists the matching notes. <code>Enter</code> (or a click, in the desktop app) opens the selected note at the variable's definition; <code>Escape</code> gives up a list still being read.</li>
 </ul>
@@ -4049,9 +4131,9 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 </tbody>
 </table>
 <p>Both ask for the password in a masked dialog, and encrypting asks for it twice.</p>
-<p>An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password and keeps it unlocked for 15 minutes of inactivity.</p>
+<p>An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password. After 15 minutes without input (<code>[editor.security] unlock_minutes</code>), every encrypted note and collection locks again: pending edits are saved first, and the open note asks for its password before it shows again. If the open note's key expired before its edits could be saved, they (text and reminders) are hidden with the note and come back, unsaved and undoable, once its password is entered, for each note this happened to; quitting before that drops them. Previews of a note that was unlocked close whenever a key was held since the last lock, even one that already expired.</p>
 <p><strong>Encrypted collections.</strong> <code>e</code> on a collection in the browser encrypts it with a password (asked twice): its notes are encrypted with the collection's key, with their titles pinned, and notes created in it, pasted into it or added with <code>:collection join</code> are encrypted too. Entering the collection or opening any of its notes asks for its password once and unlocks all of them. While a note belongs to the collection it cannot be decrypted on its own or given its own password (<code>:note decrypt</code> and <code>:note encrypt</code> are refused); remove it from the collection or decrypt the collection instead. A note that leaves the collection stays encrypted with the collection's password until the collection is decrypted (<code>e</code> again), and can then also be decrypted or given its own password; a collection that still protects notes cannot be deleted. Notes that were locked, or belong to another encrypted collection, keep their own protection.</p>
-<p>Reminder text and images attached to encrypted notes are still stored unencrypted.</p>
+<p>Reminders of an encrypted note store generic text rather than their line's, and stay on their line numbers; decrypting the note gives them their lines' text again. Images attached to an encrypted note are sealed with its key too and show only while it is unlocked. An encrypted note shares no variables: <code>[[id]].name</code> references to it stay unresolved, and <code>:problem</code> says the note is encrypted. It can still read other notes' variables.</p>
 <p><code>[editor.security] encrypt_notes = true</code> encrypts new notes by default using the password in <code>password_env</code>. Not available for file-backed notes.</p>
 <h2 id="export-and-backup">Export and backup<a class="headerlink" href="#export-and-backup" title="Permanent link">&para;</a></h2>
 <table>
@@ -4141,13 +4223,13 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <p>Type to filter headings with case-insensitive fuzzy matching. Use Up/Down or <code>Ctrl+N</code>/<code>Ctrl+P</code> to choose, Page Up/Down to move ten headings, and Enter to jump. Left/Right, Home/End, Backspace, and Delete edit the query. Escape closes without moving. The picker starts on the section containing the cursor and reveals enclosing folds when jumping. In the desktop app, click a heading to jump. Opening the picker again reads the current text; it never inserts or changes note content.</p>
 <h3 id="generated-toc-sections">Generated TOC sections<a class="headerlink" href="#generated-toc-sections" title="Permanent link">&para;</a></h3>
 <p><code>:toc insert</code> inserts a generated section above the cursor's line, keeping the cursor on the original text. Move outside code blocks, lists, and tables before inserting:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="sb">```toc</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="s">**Table of contents**</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="s">- [Introduction](#introduction)</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="s">  - [Setup](#setup)</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="s">- [Usage](#usage)</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sb">```toc</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s">**Table of contents**</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s">- [Introduction](#introduction)</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s">  - [Setup](#setup)</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">- [Usage](#usage)</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="sb">```</span>
 </code></pre></div>
 <p>The contents render as Markdown in both apps. Headings inside code fences are excluded; duplicate headings receive distinct link anchors. Use <code>gd</code> in Vim mode or <code>Ctrl+]</code> on an entry to jump to its heading, revealing enclosing folds.</p>
 <p><code>:toc refresh</code> regenerates every existing <code>toc</code> section in the current note, replacing only the text between its fences. Each insert or refresh is one undoable change. Heading edits do not update a TOC automatically; refresh when needed. An unchanged refresh does not add an undo entry. To remove a TOC, delete its fenced section.</p>

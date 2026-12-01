@@ -1833,6 +1833,10 @@ first.</p>
 <td>Whose text contains the phrase</td>
 </tr>
 <tr>
+<td><code>has:budget</code> or <code>has:"due date"</code></td>
+<td>That define the <a href="../calculations/#variables">variable</a> (<code>budget := …</code>); opening one goes to that line</td>
+</tr>
+<tr>
 <td><code>-#draft</code>, <code>NOT title:old</code></td>
 <td>Without the tag, or not matching</td>
 </tr>
@@ -1842,8 +1846,9 @@ first.</p>
 </tr>
 </tbody>
 </table>
-<p>Typing <code>#</code>, <code>tag:</code> or <code>coll:</code> opens suggestions right away; <code>Tab</code> accepts
-one and the desktop shows it as a pill. Text searches show the matching line
+<p>Typing <code>#</code>, <code>tag:</code>, <code>coll:</code> or <code>has:</code> opens suggestions right away (for
+<code>has:</code>, the variable names your notes define); <code>Tab</code> accepts one and the
+desktop shows it as a pill. Text searches show the matching line
 under each note with the words highlighted, and opening the note puts the
 cursor on that line.</p>
 <p>The query in the recording, <code>#topic/sailing contains:mooring -#status/draft</code>,
@@ -1868,7 +1873,7 @@ and the preview scrolls to it with the words highlighted. See
 <h2 id="things-to-know">Things to know<a class="headerlink" href="#things-to-know" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Encrypted notes are found by title, tags and collection, never by their
-  text.</li>
+  text or variables.</li>
 <li>Operator words work in lowercase too (<code>and</code>, <code>or</code>, <code>not</code>).</li>
 <li>Quotes keep spaces in a value: <code>title:"weekend in lisbon"</code>. Typing <code>"</code>
   after a field such as <code>contains:</code> adds the closing quote with the cursor
