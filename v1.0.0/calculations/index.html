@@ -2390,8 +2390,11 @@ them:</p>
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>4 notes
 </code></pre></div>
 <ul>
-<li>The notes that count come first, largest first within each unit, then
-  the notes whose unit does not fit and the notes without the variable.
+<li>The notes that count come first, largest first (smallest first for
+  <code>min</code>) with units converted, so <code>30000 g</code> lists above <code>2 kg</code>; dates, text
+  and true or false are ordered as <code>min</code> and <code>max</code> compare them. Then come
+  the notes whose value does not fit the rest, such as <code>3 kg</code> among dates,
+  and the notes without the variable.
   Up to 200 notes are listed of each kind (50 without the variable), then a
   count of the rest.</li>
 <li>On <code>count</code> or the <code>from</code> line the panel lists the matching notes.</li>
