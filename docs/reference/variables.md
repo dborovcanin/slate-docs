@@ -138,7 +138,7 @@ monthly_income := 5000
 ### Scoping rules
 
 - only variables assigned with `:=` are exported; expression results are not
-- conversion assignments export their converted value with its unit; clock times are not exported
+- conversion assignments export their converted value with its unit; clock times are not exported; dates (`YYYY-MM-DD`) are exported as written; text is exported quoted (`"active"`) and booleans as `true` or `false`
 - the consuming note needs `math`, `variables` and `cross_note`; the source must export the variable under its own module configuration
 
 ### Autocomplete

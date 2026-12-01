@@ -137,14 +137,14 @@ Popup with one query bar for titles, tags, collections and note text; the title 
 | `ArrowUp` / `ArrowDown` (query) | Recall earlier searches; `Down` past the newest moves to the results |
 | `ArrowUp` / `ArrowDown` (results) | Move selection; `Up` from the first row returns to the query |
 | `Enter` (results)          | Open note at the matching line (asks for password if protected)  |
-| `Tab`, `Esc`, typing (results) | Back to the query                                            |
+| `Tab`, typing (results)    | Back to the query                                                |
 | `Ctrl+L`                   | Toggle working collection / all notes                            |
 | `Ctrl+N`                   | New note                                                         |
 | `Ctrl+G`                   | Collection picker                                                |
 | `Ctrl+R`                   | History of the selected note                                     |
 | `Delete`                   | Delete selected note (`y` / `Enter` confirm, `n` / `Esc` cancel) |
 | `Ctrl+W`, `Ctrl+Backspace` | Delete last query word                                           |
-| `Esc` / `Ctrl+P`           | Close                                                            |
+| `Esc` / `Ctrl+P`           | Close, from the query or the results                             |
 
 ## Collection picker (`Ctrl+G`)
 

@@ -163,6 +163,8 @@ cross_note = true
 encrypt_notes = false
 # Environment variable with default note encryption password.
 password_env = "SLATE_NOTES_PASSWORD"
+# Minutes without input after which every encrypted note locks again. 1..1440
+unlock_minutes = 15
 
 [special_notes]
 # Series name for date-partitioned email inbox notes (IDs are ULIDs).
@@ -201,13 +203,6 @@ max_message_bytes = 8388608
 # Maximum stored message body bytes. Must be <= max_message_bytes.
 # Range: 1024..67108864
 max_body_bytes = 524288
-
-[perf]
-# Enable runtime perf/startup logging and perf check runners.
-enabled = false
-# Optional explicit log path. Empty means OS temp dir:
-# Linux -> /tmp/slate-log.log
-log_path = ""
 
 [web_search]
 # Online search provider:

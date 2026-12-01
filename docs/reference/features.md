@@ -310,7 +310,7 @@ Across notes: `Ctrl+P` with `contains:` shows matching snippets; see [Notes and 
 
 The note switcher (`Ctrl+P`), browser note filter (`Ctrl+B`) and graph search (`/` in the graph) accept the same query syntax. Enter title, text, tag, and collection terms in the same search bar. The graph searches when you press Enter in the terminal and as you type on the desktop. Plain words in the title switcher and browser keep ordered fuzzy title matching: `cat dog` looks for those letters in order. `cat AND dog` checks each word independently.
 
-At the end of a note-search input, `Ctrl+Right` completes a field name or a matching tag or collection name. Typing `tag:`, `#`, `coll:` or `collection:` opens label suggestions immediately, with no minimum prefix length. Up/Down select a suggestion; Tab or Enter accepts it and quotes spaces automatically. Escape dismisses suggestions before closing the search. The TUI also supports Page Up/Down; the GUI supports scrolling the suggestions. Labels are fetched in pages of 100, with eight visible rows, and typing fetches matches for the new prefix. An exact label leaves Enter available to open a note.
+At the end of a note-search input, `Ctrl+Right` completes a field name or a matching tag, collection or variable name. Typing `tag:`, `#`, `coll:`, `collection:` or `has:` opens label suggestions immediately (for `has:`, the variables unprotected notes assign), with no minimum prefix length. Up/Down select a suggestion; Tab or Enter accepts it and quotes spaces automatically. Escape dismisses suggestions before closing the search. The TUI also supports Page Up/Down; the GUI supports scrolling the suggestions. Labels are fetched in pages of 100, with eight visible rows, and typing fetches matches for the new prefix. An exact label leaves Enter available to open a note.
 
 | Syntax | Example | Matches |
 | --- | --- | --- |
@@ -318,13 +318,14 @@ At the end of a note-search input, `Ctrl+Right` completes a field name or a matc
 | `tag:` or `#` | `#work` | Exact tag name, ignoring case |
 | `coll:` or `collection:` | `coll:"Work notes"` | Exact collection name, ignoring case |
 | `contains:`, `text:` or `t:` | `contains:"release date"` | Literal phrase in indexed note text |
+| `has:` | `has:budget`, `has:"due date"` | The note assigns that variable with `:=` (name ignoring case and extra spaces; not in code blocks); protected notes never match |
 | `AND`, `OR`, `NOT`, `-`, parentheses | `(tag:work OR #home) AND -title:draft` | Boolean combinations; AND binds tighter than OR |
 
 By default, the desktop shows field glyphs, keeping a quoted value's quotes, and the terminal dims typed field prefixes (`tag:`, `title:`, `contains:`, `coll:`). Set `[search] beautiful = false` in `config.toml` to show the literal query without these decorations in both apps. The query language and results stay the same.
 
 Operator words are case-insensitive, so `and`, `or` and `not` work like their uppercase forms. Spaces between terms mean AND, and redundant whitespace is ignored while evaluating the query. Double quotes keep spaces inside a value; `\"` and `\\` escape a quote and backslash, inside quotes or not, so `contains:say\"hi\"` ranks notes holding `say"hi"` first. The index keeps only words, so punctuation alone, such as `contains:\"`, matches nothing. In search fields of both apps, typing `"` after a field prefix such as `contains:` inserts a closed pair with the cursor inside, typing `"` at a closing quote steps over it, and Backspace inside an empty pair removes both; other text fields type quotes as they are. Multiple tags selected with the browser's `T` control become `tag:` terms joined with AND in the effective query. Collection scope still applies alongside the query.
 
-In note lists, bare title matches rank by fuzzy score, `contains:` matches by full-text relevance, and field-only queries show newer notes first. The index ignores punctuation, so `` contains:```diagram `` also matches a bare `diagram`; notes holding the literal text rank first among the 512 most relevant matches. A better match outranks a pin: notes with the literal text or whole word come first, pinned ones leading, then the other pinned matches, then the rest, each by relevance; when no match is better, pins simply lead. These levels come before relevance, so while a word is unfinished a note that mentions it once as a whole word ranks above a note full of longer words that begin with it; finishing the word with a space drops those prefix-only matches. Graph match cycling follows link degree. `contains:` reads only unprotected notes; a protected note can still match by its title, tags or collections. Consequently, `-contains:secret` includes protected notes because their bodies are absent from the index. Parse errors show a position and leave the previous result list visible. Bare words match titles in every search view, including the terminal's `Ctrl+P` picker, the browser's `Ctrl+F` view, sidebar search, and MCP `search_notes`. An unfinished `contains:rel` matches indexed words beginning with `rel`, and among the 512 most relevant, notes holding the whole word `rel` rank first; a space or a following query term finishes the word and requires an exact match. In `Ctrl+P` in both apps, Enter (or Tab without a suggestion) moves from the query to the results with the best match picked, and a second Enter opens it, even while a word is unfinished; Up from the first result, Tab or Esc return to the query, and typing edits it again. In the terminal browser's `Ctrl+F` view, Enter finishes the word. Quotes (`contains:"rel"`) also require an exact token. Quoted bare text such as `"cat dog"` matches that literal title phrase, while `cat dog` keeps ordered fuzzy matching. Snippet and matching-line views include only unprotected notes.
+In note lists, bare title matches rank by fuzzy score, `contains:` matches by full-text relevance, and field-only queries show newer notes first. The index ignores punctuation, so `` contains:```diagram `` also matches a bare `diagram`; notes holding the literal text rank first among the 512 most relevant matches. A better match outranks a pin: notes with the literal text or whole word come first, pinned ones leading, then the other pinned matches, then the rest, each by relevance; when no match is better, pins simply lead. These levels come before relevance, so while a word is unfinished a note that mentions it once as a whole word ranks above a note full of longer words that begin with it; finishing the word with a space drops those prefix-only matches. Graph match cycling follows link degree. `contains:` reads only unprotected notes; a protected note can still match by its title, tags or collections. Consequently, `-contains:secret` includes protected notes because their bodies are absent from the index. Parse errors show a position and leave the previous result list visible. Bare words match titles in every search view, including the terminal's `Ctrl+P` picker, the browser's `Ctrl+F` view, sidebar search, and MCP `search_notes`. An unfinished `contains:rel` matches indexed words beginning with `rel`, and among the 512 most relevant, notes holding the whole word `rel` rank first; a space or a following query term finishes the word and requires an exact match. In `Ctrl+P` in both apps, Enter (or Tab without a suggestion) moves from the query to the results with the best match picked, and a second Enter opens it, even while a word is unfinished; Up from the first result or Tab returns to the query, typing edits it again, and Esc closes the menu from either. In the terminal browser's `Ctrl+F` view, Enter finishes the word. Quotes (`contains:"rel"`) also require an exact token. Quoted bare text such as `"cat dog"` matches that literal title phrase, while `cat dog` keeps ordered fuzzy matching. Snippet and matching-line views include only unprotected notes.
 
 ## Wiki links
 
@@ -535,7 +536,7 @@ sqrt(144) + 3^2         → 21
 
 - Arithmetic, percentages, unit conversions and everything [fend](https://github.com/printfn/fend) evaluates.
 - Works on plain lines, list/checklist bodies, and table formula cells.
-- Date-like lines (`2026-09-29`, `29.09.2026`, `09/29/2026`) are ignored.
+- A line holding only a date (`2026-09-29`, `29.09.2026`, `09/29/2026`) shows no result; dates in calculations are below.
 - Clock times and ranges, see below.
 - Large notes compute only the visible region and fill values in off the input thread.
 
@@ -574,10 +575,44 @@ the expression-aware `:sum` / `:avg` commands. An unindented decimal such as
 - A variable holding a duration (`lunch := 45min`, `work := 09:10-17:30`) keeps it as a duration and is offered to other notes and query blocks; one holding a clock time (`start := 09:10`) is not offered to other notes yet.
 - `:sum` / `:avg` do not add up ranges yet.
 
+### Dates
+
+```text
+due := 2026-12-24
+start := 2026-12-01
+due - start                → 23 days
+due + 3 days               → 2026-12-27
+due - 2 weeks              → 2026-12-10
+(due - start) to weeks     → approx. 3.2857142857 weeks
+due - today                → 23 days (on 2026-12-01)
+today + 1 week             → 2026-12-08
+```
+
+- `today` (any case) is the local date; a variable named `today` takes its place. Results using it, also in other notes and query blocks, update after midnight while the app is open.
+
+- Dates are written `YYYY-MM-DD`, or as `[editor] date_format` says when it is day, month and four-digit year joined by `.`, `/` or `-` (`%d.%m.%Y` reads `24.12.2026`; a trailing separator such as `%d.%m.%Y.` is allowed). Results and values are always `YYYY-MM-DD`. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (`+ 36h`, `+ 1 month`) and adding, multiplying or mixing dates with clock times give no result.
+- `due := 2026-12-24` holds the date and is offered to other notes (`[[id]].due - start`) and to query blocks, where `min` and `max` work and `sum` / `avg` say dates cannot be added up.
+- A variable assigned a date in another spelling (`12/24/2026` with the default format) has no value, and the problem names the spellings that work.
+
+### Text and true or false
+
+```text
+status := "active"
+done := yes
+status                     → active
+copy := status             → active
+done                       → true
+```
+
+- Text is written in double quotes, at most 200 characters; `\"` writes a quote and `\\` a backslash. A line shows it without quotes. An unquoted word is a variable name.
+- `true`, `yes` and `on` are true; `false`, `no` and `off` are false, whole and in any case. They are stored and shown as `true` or `false`, and cannot name variables.
+- `0` and `1` stay numbers.
+- Text and true or false are values, not numbers: a variable holds one, another variable or note can read it (`[[id]].status`), and query blocks find their `min` and `max` (text ignoring case, `false` before `true`), but any calculation with them (`status + 1`, `not(done)`) has no result, and the problem says which variable is text or true or false.
+
 ## Variables and cross-note variables
 
 - Assign with `name := expression`; reference by name anywhere in the note. Names are case-insensitive and may contain spaces.
-- Dependents update as definitions change; values keep their unit, currency or duration (`len := 3 m to km` holds `0.003 km`).
+- Dependents update as definitions change; values keep their unit, currency or duration (`len := 3 m to km` holds `0.003 km`), and ten decimals.
 - `gd` (Normal) on a variable jumps to its definition (the last assignment, the one in effect). On `[[id]].name` it opens the other note at that definition.
 - `]e` / `[e` (Normal) or `:problem next` / `:problem previous` (`:pn` / `:pp`) go to the next or previous line whose calculation failed, wrapping around the note, and the status bar says why: `x cannot be calculated`, `a depends on itself`, `b has no value`, `price is not a number`, `linked note not found: [[id]]` or `Costs does not define nope`, with `(2 of 5)`. The note is evaluated once on a worker when first asked, then again only after it, the calc settings or other notes' values change. A line that is plain text to calc, such as `5 kg + 3 m`, is not counted. On a failed line, `K` or `:inspect` shows the same reasons. The desktop app also has **Calc → Next / Previous calc problem**.
 - `K` (Normal, off a link) or `:inspect` on a line with a result shows what it was computed from: each variable it reads with its value and where it is defined (a line of this note, or another note for `[[id]].name`), and the exchange rates used when more than one currency is involved. `Enter` (or a click, in the desktop app) jumps to the selected definition; `Esc` closes. The desktop app also has **Calc → Inspect result**.
@@ -609,7 +644,7 @@ count
 - `from` takes a search as in `Ctrl+P` and comes first. Bare words are refused there (they match titles loosely); use `title:` or `#`.
 - `sum`, `avg`, `min` and `max` take a variable name; `count` counts the matching notes, `count <name>` those that define the variable. Notes without it are skipped. `//` starts a comment line.
 - Units and currencies convert (`120 kg` and `30000 g` sum to `150 kg`); values that cannot be added, such as kilograms and euros, show an error naming the first note at fault (`values have incompatible units: Porto has 3 m`) instead of a total.
-- Answers are ghosts beside each line, never written into the note. The `from` line shows how many notes were read, such as `12 notes, 2 protected skipped`. The note holding the block, encrypted notes and file-backed notes are never read; with `contains:` the line says `protected notes not searched`. At most 5,000 notes are read, by ID, and the line then shows `first 5,000 of N notes`.
+- Answers are ghosts beside each line, never written into the note. The `from` line shows how many notes were read, such as `12 notes, 2 protected skipped`. The note holding the block, encrypted notes and file-backed notes are never read; with `contains:` the line says `protected notes not searched`. At most 5,000 notes are read, by ID, and the line then shows `first 5,000 of N notes`. Until the first answer arrives it shows `loading…`, and `, refreshing` while a newer one is read; the activity indicator says `Answering queries` meanwhile.
 - Blocks on screen are answered on a worker, 300 ms after you stop editing them, and again when another note changes. Both the `math` and `cross_note` modules must be on.
 - `K` (Normal) or `:inspect` on a statement lists the notes behind it, read on a worker: each with its value, largest first within each unit, then notes whose unit does not fit and notes without the variable (200 and 50 listed at most). On `count` or the `from` line it lists the matching notes. `Enter` (or a click, in the desktop app) opens the selected note at the variable's definition; `Escape` gives up a list still being read.
 
@@ -775,11 +810,11 @@ Commands: `:module status` (`:modules`), `:module <name> on|off|toggle` (also `:
 
 Both ask for the password in a masked dialog, and encrypting asks for it twice.
 
-An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password and keeps it unlocked for 15 minutes of inactivity.
+An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password. After 15 minutes without input (`[editor.security] unlock_minutes`), every encrypted note and collection locks again: pending edits are saved first, and the open note asks for its password before it shows again. If the open note's key expired before its edits could be saved, they (text and reminders) are hidden with the note and come back, unsaved and undoable, once its password is entered, for each note this happened to; quitting before that drops them. Previews of a note that was unlocked close whenever a key was held since the last lock, even one that already expired.
 
 **Encrypted collections.** `e` on a collection in the browser encrypts it with a password (asked twice): its notes are encrypted with the collection's key, with their titles pinned, and notes created in it, pasted into it or added with `:collection join` are encrypted too. Entering the collection or opening any of its notes asks for its password once and unlocks all of them. While a note belongs to the collection it cannot be decrypted on its own or given its own password (`:note decrypt` and `:note encrypt` are refused); remove it from the collection or decrypt the collection instead. A note that leaves the collection stays encrypted with the collection's password until the collection is decrypted (`e` again), and can then also be decrypted or given its own password; a collection that still protects notes cannot be deleted. Notes that were locked, or belong to another encrypted collection, keep their own protection.
 
-Reminder text and images attached to encrypted notes are still stored unencrypted.
+Reminders of an encrypted note store generic text rather than their line's, and stay on their line numbers; decrypting the note gives them their lines' text again. Images attached to an encrypted note are sealed with its key too and show only while it is unlocked. An encrypted note shares no variables: `[[id]].name` references to it stay unresolved, and `:problem` says the note is encrypted. It can still read other notes' variables.
 
 `[editor.security] encrypt_notes = true` encrypts new notes by default using the password in `password_env`. Not available for file-backed notes.
 

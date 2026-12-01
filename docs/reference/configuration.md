@@ -12,6 +12,14 @@ also supplies the generated file. It lists supported settings and commented
 script, keybinding and currency examples. Existing files are not automatically
 rewritten when Slate adds settings.
 
+In the desktop app, the gear button and View › Settings open a Settings page
+with a control for each setting, grouped by section and searchable. A change
+is written to `config.toml` at once, changing only that key and keeping the
+file's comments, and the window takes it in without a restart, fonts
+included. A change that would stop a section from loading,
+such as the custom agent without its command, is refused with the reason.
+Scripts and keybindings are edited in the file: Edit config.toml opens it.
+
 `[editor] command_popup` defaults to `true` and controls contextual suggestions
 in the GUI, leaving its bottom command bar visible. The TUI always uses the
 bottom bar with inline word completion and ignores this setting. An explicit value overrides the desktop's remembered
@@ -74,6 +82,7 @@ cross_note = true
 [editor.security]
 encrypt_notes = false
 password_env = "SLATE_NOTES_PASSWORD"
+unlock_minutes = 15
 
 [special_notes]
 email_series = "inbox-email"
@@ -95,10 +104,6 @@ initial_sync_max_messages = 200
 initial_sync_past_days = 1
 max_message_bytes = 8388608
 max_body_bytes = 524288
-
-[perf]
-enabled = false
-log_path = ""
 
 [web_search]
 provider = "auto"
@@ -309,6 +314,7 @@ Module state is then persisted per note and can diverge note-by-note.
 
 - `encrypt_notes`: whether newly created notes default to encrypted-at-rest storage
 - `password_env`: environment variable name used for default encryption password
+- `unlock_minutes` (1..1440, default 15): minutes without input after which every encrypted note and collection locks again. Both apps save first; the open note then asks for its password
 
 Behavior notes:
 
