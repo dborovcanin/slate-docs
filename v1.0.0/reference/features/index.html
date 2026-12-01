@@ -3749,11 +3749,37 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Website redesign │ Ana   │ 2026-12-04
 <a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Tax return       │ Marko │ 2026-12-06
 </code></pre></div>
+<p>More blocks over the same kind of notes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="sb">```query</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="s">from #project</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="s">where status = "active"</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s">sum spent          → 160 h</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s">max due            → 2027-02-01</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="s">count              → 3</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="sb">```</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="sb">```query</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="s">from #book</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="s">where rating &gt;= 4</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="s">table title, author, pages, finished</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="s">sort finished desc</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="s">limit 3</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="s">avg pages          → 322.3333333333</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="sb">```</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="sb">```query</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="s">from has:owner</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="s">where owner = "Ana"</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="s">table title, status, spent</span>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="s">sort spent desc</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="sb">```</span>
+</code></pre></div>
+<p>The first totals active projects only; the second lists the three books finished last that were rated 4 or more; the third lists everything one person owns, whatever it is tagged, since <code>has:</code> finds every note defining the variable.</p>
 <ul>
 <li><code>from</code> takes a search as in <code>Ctrl+P</code> and comes first. Bare words are refused there (they match titles loosely); use <code>title:</code> or <code>#</code>.</li>
 <li><code>where &lt;name&gt; &lt;op&gt; &lt;value&gt;</code> keeps only the notes whose variable compares so: <code>=</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, as in <code>where budget &gt; 500 EUR</code>, <code>where status = "active"</code>, <code>where done = yes</code>, <code>where due &lt; today + 7 days</code>. The value is read as a variable assigned it would be. Several <code>where</code> lines must all hold, and narrow every statement of the block, <code>count</code> included; a note without the variable never matches. Units convert; text and true or false compare with <code>=</code> and <code>!=</code> only; a value of another kind or unit is unequal, and ordering against one is an error naming the note (<code>budget does not compare with 5 m: Lisbon has 120 kg</code>). The <code>from</code> line then says how many notes were kept (<code>3 of 12 notes kept</code>), a <code>where</code> line shows only its problem, and <code>K</code> on it lists the notes it kept.</li>
 <li><code>sum</code>, <code>avg</code>, <code>min</code> and <code>max</code> take a variable name; <code>count</code> counts the matching notes, <code>count &lt;name&gt;</code> those that define the variable. Notes without it are skipped. <code>//</code> starts a comment line.</li>
-<li><code>table &lt;columns&gt;</code> lists one row per note that counts (after <code>where</code>), drawn under the block while the cursor is outside it: variables by name, and the built-in <code>title</code>, <code>tags</code>, <code>collections</code>, <code>created</code> and <code>modified</code>, each cell shown as its line shows it (text without quotes, dates in <code>date_format</code>). <code>sort &lt;column&gt; [asc|desc]</code> orders the rows (units converted; values that do not compare with the rest next, notes without the value last); <code>limit N</code> (1–500, default 50) cuts them. The <code>table</code> line says <code>first 50 of 120 rows</code>. One <code>table</code>, <code>sort</code> and <code>limit</code> line each; <code>sort</code> and <code>limit</code> need a <code>table</code> line. The terminal app draws at most the rows that fit the window, then <code>… N more rows</code>; the desktop app shows the row count on the <code>table</code> line.</li>
+<li><code>table &lt;columns&gt;</code> lists one row per note that counts (after <code>where</code>), drawn under the block while the cursor is outside it: variables by name, and the built-in <code>title</code>, <code>tags</code>, <code>collections</code>, <code>created</code> and <code>modified</code>, each cell shown as its line shows it (text without quotes, dates in <code>date_format</code>). <code>sort &lt;column&gt; [asc|desc]</code> orders the rows (units converted; values that do not compare with the rest next, notes without the value last); <code>limit N</code> (1–500, default 50) cuts them. The <code>table</code> line says <code>first 50 of 120 rows</code>. One <code>table</code>, <code>sort</code> and <code>limit</code> line each; <code>sort</code> and <code>limit</code> need a <code>table</code> line. Both apps draw the rows under the block; the terminal app draws at most what fits the window, then <code>… N more rows</code>.</li>
 <li>Units and currencies convert (<code>120 kg</code> and <code>30000 g</code> sum to <code>150 kg</code>); values that cannot be added, such as kilograms and euros, show an error naming the first note at fault (<code>values have incompatible units: Porto has 3 m</code>) instead of a total.</li>
 <li>Answers are ghosts beside each line, never written into the note. The <code>from</code> line shows how many notes were read, such as <code>12 notes, 2 protected skipped</code>. The note holding the block, encrypted notes and file-backed notes are never read; with <code>contains:</code> the line says <code>protected notes not searched</code>. At most 5,000 notes are read, by ID, and the line then shows <code>first 5,000 of N notes</code>. Until the first answer arrives it shows <code>loading…</code>, and <code>, refreshing</code> while a newer one is read; the activity indicator says <code>Answering queries</code> meanwhile.</li>
 <li>Blocks on screen are answered on a worker, 300 ms after you stop editing them, and again when another note changes. Both the <code>math</code> and <code>cross_note</code> modules must be on.</li>
@@ -4242,13 +4268,13 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <p>Type to filter headings with case-insensitive fuzzy matching. Use Up/Down or <code>Ctrl+N</code>/<code>Ctrl+P</code> to choose, Page Up/Down to move ten headings, and Enter to jump. Left/Right, Home/End, Backspace, and Delete edit the query. Escape closes without moving. The picker starts on the section containing the cursor and reveals enclosing folds when jumping. In the desktop app, click a heading to jump. Opening the picker again reads the current text; it never inserts or changes note content.</p>
 <h3 id="generated-toc-sections">Generated TOC sections<a class="headerlink" href="#generated-toc-sections" title="Permanent link">&para;</a></h3>
 <p><code>:toc insert</code> inserts a generated section above the cursor's line, keeping the cursor on the original text. Move outside code blocks, lists, and tables before inserting:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="sb">```toc</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="s">**Table of contents**</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s">- [Introduction](#introduction)</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s">  - [Setup](#setup)</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="s">- [Usage](#usage)</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="sb">```toc</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s">**Table of contents**</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s">- [Introduction](#introduction)</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s">  - [Setup](#setup)</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s">- [Usage](#usage)</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="sb">```</span>
 </code></pre></div>
 <p>The contents render as Markdown in both apps. Headings inside code fences are excluded; duplicate headings receive distinct link anchors. Use <code>gd</code> in Vim mode or <code>Ctrl+]</code> on an entry to jump to its heading, revealing enclosing folds.</p>
 <p><code>:toc refresh</code> regenerates every existing <code>toc</code> section in the current note, replacing only the text between its fences. Each insert or refresh is one undoable change. Heading edits do not update a TOC automatically; refresh when needed. An unchanged refresh does not add an undo entry. To remove a TOC, delete its fenced section.</p>
