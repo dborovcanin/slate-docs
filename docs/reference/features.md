@@ -591,6 +591,7 @@ today + 1 week             → 2026-12-08
 - `today` (any case) is the local date; a variable named `today` takes its place. Results using it, also in other notes and query blocks, update after midnight while the app is open.
 
 - Dates are written `YYYY-MM-DD`, or as `[editor] date_format` says when it is day, month and four-digit year joined by `.`, `/` or `-` (`%d.%m.%Y` reads `24.12.2026`; a trailing separator such as `%d.%m.%Y.` is allowed). Results show in `date_format` (`%d %b %Y` shows `24 Dec 2026` too; `YYYY-MM-DD` only when no format is set or it cannot be written): on lines, table cells, query blocks and `K`. Values stay `YYYY-MM-DD` inside, so other notes and query blocks compare them exactly. Date - date is a number of days; date ± days or weeks is a date. A result that is not a whole day (`+ 36h`, `+ 1 month`) and adding, multiplying or mixing dates with clock times give no result.
+- In a table, a reference to a cell holding a date, typed or computed, reads the date: `:=(.,1) + 1 day`, `:=(.,2) - (.,1)`. Other cells are read as their number.
 - `due := 2026-12-24` holds the date and is offered to other notes (`[[id]].due - start`) and to query blocks, where `min` and `max` work and `sum` / `avg` say dates cannot be added up.
 - A variable assigned a date in another spelling (`12/24/2026` with the default format) has no value, and the problem names the spellings that work.
 
