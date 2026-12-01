@@ -38,11 +38,13 @@ Add fields to narrow it down:
 | `#work` or `tag:work` | Tagged `work` |
 | `coll:Work` or `collection:"Work notes"` | In that collection |
 | `contains:"release date"` or `text:` | Whose text contains the phrase |
+| `has:budget` or `has:"due date"` | That define the [variable](calculations.md#variables) (`budget := …`) |
 | `-#draft`, `NOT title:old` | Without the tag, or not matching |
 | `(#work OR #home) AND -title:draft` | Combinations; `AND` binds tighter than `OR` |
 
-Typing `#`, `tag:` or `coll:` opens suggestions right away; `Tab` accepts
-one and the desktop shows it as a pill. Text searches show the matching line
+Typing `#`, `tag:`, `coll:` or `has:` opens suggestions right away (for
+`has:`, the variable names your notes define); `Tab` accepts one and the
+desktop shows it as a pill. Text searches show the matching line
 under each note with the words highlighted, and opening the note puts the
 cursor on that line.
 
@@ -75,7 +77,7 @@ and the preview scrolls to it with the words highlighted. See
 ## Things to know
 
 - Encrypted notes are found by title, tags and collection, never by their
-  text.
+  text or variables.
 - Operator words work in lowercase too (`and`, `or`, `not`).
 - Quotes keep spaces in a value: `title:"weekend in lisbon"`. Typing `"`
   after a field such as `contains:` adds the closing quote with the cursor

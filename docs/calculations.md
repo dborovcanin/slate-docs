@@ -26,8 +26,12 @@ sqrt(144) + 3^2            21
 Arithmetic, percentages, powers and roots, and conversions between units of
 length, weight, volume, time, data and many more all work; the engine is
 [fend](https://github.com/printfn/fend). Calculations also work inside list
-items, checklist items and table cells. Lines that look like dates
-(`2026-09-29`) are left alone.
+items, checklist items and table cells. A line holding only a date
+(`2026-09-29`) is left alone; to calculate with dates, see
+[Dates](#dates).
+
+A number at the start of a line is a number, not list numbering:
+`3.5 + 1.25` is `4.75`. Indented, `2.1 ` still numbers a nested list item.
 
 **Keep the answer.** Press `Tab` at the end of a line to write its result
 into the note (`1250 * 12` becomes `1250 * 12 = 15000`).
@@ -51,6 +55,31 @@ Slate understands times of day and durations, so timesheets add up:
 
 A range is two times joined by `-` without spaces, and runs past midnight
 when it needs to. Words after a calculation are a label.
+
+## Dates
+
+Dates subtract to a number of days, and move by days or weeks:
+
+```text
+due := 2026-12-24
+start := 2026-12-01
+due - start                23 days
+due + 3 days               2026-12-27
+due - 2 weeks              2026-12-10
+due - today                23 days     (on 1 December 2026)
+today + 1 week             2026-12-08
+```
+
+- Write dates as `2026-12-24`, or in your `[editor] date_format` when it is
+  day, month and a four-digit year: with `%d.%m.%Y`, `24.12.2026` works too.
+  Results are always written `2026-12-24`.
+- `today` is today's date, and results that use it move on at midnight, even
+  with the app left open. A variable you name `today` takes its place.
+- Adding two dates, multiplying one, or moving it by part of a day
+  (`+ 36h`) or by months gives no answer: a date moves by whole days only.
+- A date in another spelling, such as `12/24/2026`, would otherwise be a
+  division, so `due := 12/24/2026` gives no value and the
+  [problem](#finding-calculation-problems) says which spellings work.
 
 ## Currencies
 
@@ -120,6 +149,30 @@ Change `nights` to `5` and every line that depends on it updates at once.
   it is defined.
 - Variables can hold clock times and durations too:
   `start := 09:10`, `lunch := 12:00-12:45`, then `17:30 - start - lunch`.
+- They can hold [dates](#dates), text and true or false as well (below), so
+  a note can describe a trip, a book or a project with fields, and
+  [query blocks](#totals-across-notes) and [`has:`](search.md#the-note-switcher)
+  find them across notes.
+
+### Text and true or false
+
+```text
+status := "active"
+done := yes
+status                     active
+done                       true
+```
+
+- Text goes in double quotes, up to 200 characters; `\"` writes a quote
+  inside it. A word without quotes is a variable name.
+- `true`, `yes` and `on` mean true; `false`, `no` and `off` mean false, in
+  any case. Slate shows them as `true` and `false`. These six words cannot be
+  variable names.
+- `0` and `1` stay numbers.
+- Text and true or false are values to read, not to calculate with:
+  another variable or note can use them (`copy := status`,
+  `[[…]].status`), but `status + 1` has no answer, and the problem says
+  which variable holds text.
 
 ## Variables from other notes
 
@@ -239,6 +292,8 @@ any number of them. Each line is one statement:
   `contains:`, `AND`, `OR`, `-` and parentheses, for example
   `from (#trip OR #weekend) AND coll:"2026" -#cancelled`. Plain words are not
   accepted, since they match titles loosely; write `title:lisbon` instead.
+- `has:` finds the notes that define a variable, whatever their tags:
+  `from has:budget` totals every budget you have written down.
 - Variable names work as in the note: case does not matter and spaces are
   allowed (`avg nights out`).
 
@@ -258,6 +313,9 @@ note has it the line says so.
   a partial total.
 - `min` and `max` compare values after converting them, but show the winner
   as its note writes it, so the smallest of `1 kg` and `300 g` reads `300 g`.
+- Dates, text and true or false have a `min` and `max` too: the earliest
+  and latest date, text in alphabetical order ignoring case, and `false`
+  before `true`. They cannot be added up, so `sum` and `avg` say so.
 - Results are shown to 10 decimal places, like other calculations.
 
 ### Which notes are behind a total
@@ -329,6 +387,8 @@ A line that cannot be answered shows why, beside it:
 | `bare words match titles loosely; use title: or #` | The search has plain words |
 | `no matching note exports budget` | No note found has that variable |
 | `values have incompatible units: Porto has 3 m` | The values cannot be added or compared; the note named is the first whose unit does not fit |
+| `dates cannot be added up; use min or max` | `sum` or `avg` of a variable holding dates |
+| `text and true or false cannot be added up` | `sum` or `avg` of a variable holding text or true or false |
 
 ## Turning features off per note
 
