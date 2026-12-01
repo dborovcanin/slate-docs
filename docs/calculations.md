@@ -423,6 +423,9 @@ How the lines work:
 - Both apps draw the rows under the block, and hide them while the cursor
   is inside it, so you can edit it. The terminal app draws as many rows as
   fit the window, then `… 12 more rows`.
+- Put the cursor on the `table` line and press `K` (or run `:inspect`) to
+  list the rows with their values; `Enter` opens a row's note at its first
+  variable. In the desktop app, clicking a row opens it too.
 - One row per note: put each variable on its own line in the note. A table
   row inside a note with two assignments, such as
   `| budget := 500 | status := "active" |`, defines neither.
