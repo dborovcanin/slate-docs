@@ -106,8 +106,9 @@ Beyond undo, Slate keeps older versions of every note; see
 
 `![alt text](./assets/photo.png)` shows the image. On the desktop a line with
 only an image is drawn as the picture; `gx` on it or Ctrl+click on the picture
-shows it fitted to the window, and right-click → Copy image puts the full-size
-original on the clipboard. In the terminal it shows as `[image: alt text]`;
+shows it fitted to the window, and right-click → Copy puts the full-size
+original on the clipboard for other apps; pasted into a note it links the same
+image again. In the terminal it shows as `[image: alt text]`;
 `gx` previews it in the terminal (sixel, kitty or iTerm2 graphics, with a
 fallback). In both, `o` in the preview opens the image in your image viewer,
 and `gX` opens it there directly.
