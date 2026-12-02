@@ -116,7 +116,7 @@ Configure a stdio (or "local") server with the command `slate` and the argument 
 | `list_notes` | `collection?`, `limit?` (default 50, max 500) | Notes, pinned first then most recently updated: `id`, `title`, `revision`, `encrypted` |
 | `list_collections` | none | Collections with their note counts |
 | `search_notes` | `query`, `collection?`, `limit?` (default 20, at most 100), `cursor?` | Structured query search: bare words match titles, `contains:` searches text; also supports `title:`, `tag:`, `collection:` and boolean operators. Returns snippets and line numbers. The first page also returns `total`, the number of matching notes; while more remain it returns `next_cursor`, passed back as `cursor` with the same query for the next page. Cursors are kept per server process for the 16 most recent pages. Encrypted notes are not searched |
-| `read_note` | `id` | The note's full markdown `text`, `title`, `revision` and `collections` |
+| `read_note` | `id`, optional `results` | The note's full markdown `text`, `title`, `revision` and `collections`. With `results: true`, also what its calculations show in the apps: `results` lists each line with a value (`line`, its `text`, `result`) and `cells` each table formula cell (`line`, `column`, `result`, `error` when it failed). Other notes' values are read from their saved text, and currencies use the exchange rates the apps last cached |
 | `create_note` | `text`, `collection?` | Creates a note and returns its `id` and `revision`. The first line becomes the title |
 | `append_to_note` | `id`, `text` | Adds `text` to the end of the note on a new line. No revision needed |
 | `replace_in_note` | `id`, `old_text`, `new_text`, `revision?` | Replaces one exact piece of text. `old_text` must occur exactly once |
@@ -172,6 +172,7 @@ The server sends short usage instructions to the client when it connects. To mak
 
 - My notes are in Slate, available through the `slate` MCP tools.
 - Before writing, find the right note with `search_notes` or `list_notes`, and read it with `read_note`.
+- To use a note's numbers, read it with `results: true` and take the values from `results` and `cells` rather than computing them from the formulas.
 - To put a note away, use `archive_note`. Never delete notes unless I ask.
 - Add to the end of a note with `append_to_note`. Change existing text with `replace_in_note`, using text copied exactly from `read_note`. Use `update_note` only to rewrite a whole note, and pass the `revision` from `read_note`.
 - If a write reports that the note changed, read it again and redo the change. Never force it.
