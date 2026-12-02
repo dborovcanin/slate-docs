@@ -2048,8 +2048,8 @@
 </tr>
 <tr>
 <td><code>read_note</code></td>
-<td><code>id</code></td>
-<td>The note's full markdown <code>text</code>, <code>title</code>, <code>revision</code> and <code>collections</code></td>
+<td><code>id</code>, optional <code>results</code></td>
+<td>The note's full markdown <code>text</code>, <code>title</code>, <code>revision</code> and <code>collections</code>. With <code>results: true</code>, also what its calculations show in the apps: <code>results</code> lists each line with a value (<code>line</code>, its <code>text</code>, <code>result</code>), what query block lines show included; <code>cells</code> each table formula cell (<code>line</code>, <code>column</code>, <code>result</code>, <code>error</code> when it failed); <code>tables</code> the rows of each query block with a <code>table</code> line (<code>line</code> of the block, <code>columns</code>, <code>rows</code>, <code>total</code>). At most 2,000 results, cells and table rows are listed, and calculations stop after about five seconds; <code>incomplete</code> then says what is missing. Other notes' values are read from their saved text. With <code>[currency]</code> configured, currencies use the exchange rates the apps last cached; without it they do not convert</td>
 </tr>
 <tr>
 <td><code>create_note</code></td>
@@ -2141,11 +2141,12 @@
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">-</span><span class="w"> </span>My notes are in Slate, available through the <span class="sb">`slate`</span> MCP tools.
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">-</span><span class="w"> </span>Before writing, find the right note with <span class="sb">`search_notes`</span> or <span class="sb">`list_notes`</span>, and read it with <span class="sb">`read_note`</span>.
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">-</span><span class="w"> </span>To put a note away, use <span class="sb">`archive_note`</span>. Never delete notes unless I ask.
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">-</span><span class="w"> </span>Add to the end of a note with <span class="sb">`append_to_note`</span>. Change existing text with <span class="sb">`replace_in_note`</span>, using text copied exactly from <span class="sb">`read_note`</span>. Use <span class="sb">`update_note`</span> only to rewrite a whole note, and pass the <span class="sb">`revision`</span> from <span class="sb">`read_note`</span>.
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">-</span><span class="w"> </span>If a write reports that the note changed, read it again and redo the change. Never force it.
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">-</span><span class="w"> </span>New notes start with a <span class="sb">`# Title`</span> line. Put work notes in the <span class="sb">`Work`</span> collection.
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">-</span><span class="w"> </span>Keep the note's existing markdown style: checklists (<span class="sb">`- [ ]`</span>), tables, and <span class="sb">`name := value`</span> variables are live in Slate.
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">-</span><span class="w"> </span>To use a note's numbers, read it with <span class="sb">`results: true`</span> and take the values from <span class="sb">`results`</span> and <span class="sb">`cells`</span> rather than computing them from the formulas.
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">-</span><span class="w"> </span>To put a note away, use <span class="sb">`archive_note`</span>. Never delete notes unless I ask.
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">-</span><span class="w"> </span>Add to the end of a note with <span class="sb">`append_to_note`</span>. Change existing text with <span class="sb">`replace_in_note`</span>, using text copied exactly from <span class="sb">`read_note`</span>. Use <span class="sb">`update_note`</span> only to rewrite a whole note, and pass the <span class="sb">`revision`</span> from <span class="sb">`read_note`</span>.
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">-</span><span class="w"> </span>If a write reports that the note changed, read it again and redo the change. Never force it.
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">-</span><span class="w"> </span>New notes start with a <span class="sb">`# Title`</span> line. Put work notes in the <span class="sb">`Work`</span> collection.
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="k">-</span><span class="w"> </span>Keep the note's existing markdown style: checklists (<span class="sb">`- [ ]`</span>), tables, and <span class="sb">`name := value`</span> variables are live in Slate.
 </code></pre></div>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
 <ul>
