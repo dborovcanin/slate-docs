@@ -101,30 +101,5 @@ was created and last saved, and whether it is encrypted.
 
 ## Daily notes and quick capture
 
-`:today` (or `slate today` from a shell) opens today's note, creating it from
-a template. From the shell you can drop a line into it without opening
-Slate, which works well with scripts, cron jobs and key bindings:
-
-=== "Recording"
-
-    ![Capturing two entries from the shell, then opening today's note](media/capture.gif)
-
-=== "Screenshot"
-
-    [![Capturing two entries from the shell, then opening today's note](media/capture.png)](media/capture.png)
-
-```sh
-slate capture call the bank about the card     # adds "- 20:37 call the bank…"
-echo "deploy 4.2 finished" | slate capture     # captures piped text
-make test 2>&1 | slate append                  # appends output to the last edited note
-make test 2>&1 | slate append --id <note-id>   # …or to a given note
-slate --list                                   # list notes
-```
-
-The daily note's id prefix and template are set under `[daily]`:
-
-```toml
-[daily]
-note_prefix = "daily"
-template = "# {date}\n\n"
-```
+Daily notes, quick capture from the shell, the journal calendar and note
+templates have their own page: [Journal, daily notes and templates](journal.md).

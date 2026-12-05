@@ -85,7 +85,7 @@ cross_note = true
 default_collection = ""          # start in this collection
 
 [daily]
-template = "# {date}\n\n"
+template = "# {date}\n\n"           # see Journal, daily notes and templates
 
 [search]
 beautiful = true                 # pills and dimmed field names in search boxes

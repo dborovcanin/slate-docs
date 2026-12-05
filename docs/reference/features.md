@@ -19,6 +19,7 @@ Conventions:
     - [Note history](#note-history)
   - [Command line entry points](#command-line-entry-points)
   - [Daily notes, capture and pipe append](#daily-notes-capture-and-pipe-append)
+  - [Templates](#templates)
   - [Editing and markdown helpers](#editing-and-markdown-helpers)
     - [Insert menu](#insert-menu)
   - [Inline formatting and list commands](#inline-formatting-and-list-commands)
@@ -137,6 +138,7 @@ slate <file.md>              open a markdown file as a note
 slate today                  open today's daily note
 slate capture [text...]      add a timestamped entry to today's daily note and exit
 cmd | slate capture          capture piped stdin
+slate agenda                 print overdue and upcoming reminders and exit
 cmd | slate append [--id <note-id>]   append stdin to a note and exit
 slate imap-sync              pull new mail once and exit
 slate mcp                    serve notes to MCP clients over stdio (needs [mcp] enabled = true)
@@ -145,7 +147,8 @@ slate --help | -h
 
 ## Daily notes, capture and pipe append
 
-- **Daily notes**: `slate today` or `:today` (alias `:daily`) opens today's note, creating it from the `[daily]` template (`series`, default `daily`; `template`, default `"# {date}\n\n"`). The cursor lands at the end, ready to type.
+- **Daily notes**: `slate today` or `:today` (alias `:daily`) opens today's note, creating it from the `[daily]` template (`series`, default `daily`; `template`, default `"# {date}\n\n"`). A `{tasks}` in the template brings the previous daily note's unchecked tasks into each new one, copied, with the lines under them; `{weekday}` names the day, `{previous}` links the previous daily note and `{agenda}` lists the day's reminders as a checklist (see `docs/configuration.md`). The cursor lands at the end, ready to type. `:yesterday` and `:tomorrow` open (or create) those days' notes. `]d` / `[d` in Normal mode, or `:day next` / `:day previous` (`:dn` / `:dp`), go to the next or previous daily note that exists, skipping days without one; from a note that is no daily note they start at today and land on today's note when there is one.
+- **Journal**: `:journal` (aliases `:calendar`, `:agenda`) shows a month calendar beside one day's notes. It opens on the day of the reminder on the cursor line, else on the open daily note's day, else on today. In the terminal, `F5` opens it too, full screen: a day with a daily note or saved notes carries a dot, and a second dot when reminders fall due (weeks start on `[editor] week_start`). The picked day lists its daily note (or Create the daily note), its reminders and the notes saved that day; today also lists Overdue reminders (the last 14 days, unless ticked) and Upcoming ones (the next 7 days); `[journal] overdue_days` and `upcoming_days` change both windows. `slate agenda` prints the same two lists and exits, for cron jobs, status bars and shell prompts: one line per reminder with its time (`[editor] date_time_format`), its line and its note's title, and nothing when no reminder is due. `h`/`l` or Left/Right move a day, `j`/`k` or Down/Up a week, Page Up/Down a month, `t` returns to today and `d` opens or creates the picked day's daily note. `a` types a line into the footer; Enter adds it to the picked day's daily note as `- HH:MM text` (the current time, creating the note), as `slate capture` does for today, and Escape drops it. While that note is open with unsaved edits, save it first. Enter or Tab moves into the day's list, where `j`/`k` pick, Enter opens the note (a reminder at its line) and Escape returns to the calendar. `q`, Escape or `F5` closes. The desktop app's `:journal` opens its Journal panel (see `docs/gui.md`).
 - **Quick capture**: `slate capture buy milk` appends a `- HH:MM buy milk` line to today's daily note without opening the editor. With no text it reads piped stdin, so any command output can be captured:
 
   ```sh
@@ -159,6 +162,39 @@ slate --help | -h
   curl -s wttr.in/?format=3 | slate append
   make test 2>&1 | slate append --id 01HX4VHR...
   ```
+
+## Templates
+
+Templates are Markdown files in the `templates` folder beside `config.toml` (`~/.config/slate/templates/<name>.md` on Linux). They are kept apart from notes: search, the journal, the graph, backlinks and query blocks never see them. The folder is made on first use with three examples (`meeting`, `project`, `weekly-review`); a folder emptied by hand stays empty.
+
+- `:template meeting` makes a new note from a template in the working collection, asking first for each `{?Name}` field. `:template` alone asks which template (in the terminal, Tab completes a name). One undo takes the text back out.
+- The desktop app lists them in its Templates panel on the rail (see `docs/gui.md`).
+- `:template edit <name>` opens the file to edit it (as `slate path/to/file.md` would), `:template new <name>` creates one and opens it, `:template delete <name>` deletes it.
+
+A template's text may hold:
+
+| Placeholder | Becomes |
+| --- | --- |
+| `{date}` | Today, in `[editor] date_format` |
+| `{time}` | The time, `HH:MM` |
+| `{weekday}` | The day's name, such as `Monday` |
+| `{?Name}` | What you type when asked for `Name`; a field used twice is asked once |
+| `{cursor}` | Where the cursor lands; the end without one |
+
+Other `{...}` text stays as written. A template may start with a header block of `key: value` lines between `---` lines; it is not copied into the note. Two keys make a meeting template, as the `meeting` example is:
+
+```text
+---
+when: ask
+log: daily
+---
+# {?Topic}
+```
+
+- `when: ask` asks **When** after the fields, as `:remind` reads a time (`fri 14:00`, `in 2h`, `2026-12-10 9:30`). The note gets a reminder on its first line then, so the meeting shows on that day in the journal, under Upcoming, in `slate agenda` and in that day's `{agenda}`. `{date}`, `{time}` and `{weekday}` take that time. Left empty, the note is for now, without a reminder.
+- `log: daily` adds `- HH:MM [[note]]` to the daily note of that day (made from the `[daily]` template when missing), so the daily note lists the meeting and the meeting's backlinks show the day.
+
+Unknown keys are ignored.
 
 ## Editing and markdown helpers
 
@@ -318,7 +354,7 @@ At the end of a note-search input, `Ctrl+Right` completes a field name or a matc
 | `tag:` or `#` | `#work` | Exact tag name, ignoring case |
 | `coll:` or `collection:` | `coll:"Work notes"` | Exact collection name, ignoring case |
 | `contains:`, `text:` or `t:` | `contains:"release date"` | Literal phrase in indexed note text |
-| `has:` | `has:budget`, `has:"due date"` | The note assigns that variable with `:=` (name ignoring case and extra spaces; not in code blocks); protected notes never match. A result opens at the definition in effect (the last), unless a `contains:` operand placed it |
+| `has:` | `has:budget`, `has:"due date"` | The note assigns that variable with `:=` (exact name, as calc reads it, ignoring extra spaces; not in code blocks); protected notes never match. A result opens at the definition in effect (the last), unless a `contains:` operand placed it |
 | `AND`, `OR`, `NOT`, `-`, parentheses | `(tag:work OR #home) AND -title:draft` | Boolean combinations; AND binds tighter than OR |
 
 By default, the desktop shows field glyphs, keeping a quoted value's quotes, and the terminal dims typed field prefixes (`tag:`, `title:`, `contains:`, `coll:`). Set `[search] beautiful = false` in `config.toml` to show the literal query without these decorations in both apps. The query language and results stay the same.
@@ -612,10 +648,10 @@ done                       → true
 
 ## Variables and cross-note variables
 
-- Assign with `name := expression`; reference by name anywhere in the note. Names are case-insensitive and may contain spaces.
+- Assign with `name := expression`; reference by name anywhere in the note. Names are case-sensitive (`Total` and `total` are two names) and may contain spaces; autocomplete finds a name typed in any case and inserts its spelling.
 - Dependents update as definitions change; values keep their unit, currency or duration (`len := 3 m to km` holds `0.003 km`), and ten decimals.
 - `gd` (Normal) on a variable jumps to its definition (the last assignment, the one in effect). On `[[id]].name` it opens the other note at that definition.
-- `]e` / `[e` (Normal) or `:problem next` / `:problem previous` (`:pn` / `:pp`) go to the next or previous line whose calculation failed, wrapping around the note, and the status bar says why: `x cannot be calculated`, `a depends on itself`, `b has no value`, `price is not a number`, `linked note not found: [[id]]` or `Costs does not define nope`, with `(2 of 5)`. The note is evaluated once on a worker when first asked, then again only after it, the calc settings or other notes' values change. A line that is plain text to calc, such as `5 kg + 3 m`, is not counted. On a failed line, `K` or `:inspect` shows the same reasons. The desktop app also has **Calc → Next / Previous calc problem**.
+- `]e` / `[e` (Normal) or `:problem next` / `:problem previous` (`:pn` / `:pp`) go to the next or previous line whose calculation failed, wrapping around the note, and the status bar says why: `x cannot be calculated`, `a depends on itself`, `b has no value`, `price is not a number`, `linked note not found: [[id]]` or `Costs does not define nope`, with `(2 of 5)`. A name written in another case than its definition, such as `total + 1` beside `Total := 5`, says `total is not defined; did you mean Total?` (also for `[[id]].name`). The note is evaluated once on a worker when first asked, then again only after it, the calc settings or other notes' values change. A line that is plain text to calc, such as `5 kg + 3 m`, is not counted. On a failed line, `K` or `:inspect` shows the same reasons. The desktop app also has **Calc → Next / Previous calc problem**.
 - `K` (Normal, off a link) or `:inspect` on a line with a result shows what it was computed from: each variable it reads with its value and where it is defined (a line of this note, or another note for `[[id]].name`), and the exchange rates used when more than one currency is involved. `Enter` (or a click, in the desktop app) jumps to the selected definition; `Esc` closes. The desktop app also has **Calc → Inspect result**.
 - Variable names are highlighted; an autocomplete popup appears after `[editor] variable_autocomplete_min_chars` (default 3) characters.
 - Another note's variable: `[[ID]].name` (needs the `cross_note` module); typing `[[ID]].` suggests that note's variables.
@@ -810,7 +846,7 @@ The browser footer shows only the main actions. Press `a` for **Actions** or `?`
 
 `Ctrl+F` (or `Ctrl+/`) searches note text inside the open collection. Hits show the line they matched on, the preview scrolls to that line with the search terms highlighted, and `Enter` opens the note there. Title filtering, text search, and tag filtering use the same bordered input style above the results.
 
-Tags classify notes across collections (for example `meeting` or `idea`); collections provide the workspace and defaults for new notes. On the terminal notes list, `t` edits the hovered note's comma-separated tags: `Enter` replaces its tags, an empty input removes them all, and `Esc` cancels. Marked notes are unaffected. Tags are saved immediately as metadata, independently of note text and its undo history. The terminal preview wraps tags across at most three lines, with an additional overflow indicator when needed, while reserving space for the note text.
+Tags classify notes across collections (for example `meeting` or `idea`); collections provide the workspace and defaults for new notes. On the terminal notes list, `t` edits the hovered note's comma-separated tags: `Enter` replaces its tags, an empty input removes them all, and `Esc` cancels. Marked notes are unaffected. Tags are saved immediately as metadata, independently of note text and its undo history. A tag that no note and no collection default uses any more is deleted. A collection's default tags are set with `:collection update <name>` in the terminal, or **Default tags…** on its right-click menu in the desktop app. The terminal preview wraps tags across at most three lines, with an additional overflow indicator when needed, while reserving space for the note text.
 
 From the editor, `:tag add work` and `:tag remove work` add or remove one tag on the open note (names match in any case; spaces are part of the name, commas are refused). Without a name, both open the note's Organize dialog, as do `:tag` and `:organize`, *Organize…* in the GUI note header, or clicking a tag or the collections label there. The dialog lists the note's tags (or, after Tab, its collections) first and marked, then every other one; typing searches and offers to create a new tag, Enter adds or removes the highlighted row, and Esc returns to the note. File-backed notes have no tags.
 
@@ -864,7 +900,7 @@ Commands: `:module status` (`:modules`), `:module <name> on|off|toggle` (also `:
 
 Both ask for the password in a masked dialog, and encrypting asks for it twice.
 
-An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password. After 15 minutes without input (`[editor.security] unlock_minutes`), every encrypted note and collection locks again: pending edits are saved first, and the open note asks for its password before it shows again. If the open note's key expired before its edits could be saved, they (text and reminders) are hidden with the note and come back, unsaved and undoable, once its password is entered, for each note this happened to; quitting before that drops them. Previews of a note that was unlocked close whenever a key was held since the last lock, even one that already expired.
+An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password. Encrypting a note that already had text also clears that text from free space in the database, the search index and the write-ahead log; copies made earlier (backups, exports) keep it. After 15 minutes without input (`[editor.security] unlock_minutes`; time the computer slept counts), every encrypted note and collection locks again: pending edits are saved first, and the open note asks for its password before it shows again. If the open note's key expired before its edits could be saved, they (text and reminders) are hidden with the note and come back, unsaved and undoable, once its password is entered, for each note this happened to; quitting before that drops them. Opened copies of its images are removed, the terminal forgets yanked text, macros and the last change (the system clipboard keeps what was copied), and previews of a note that was unlocked close whenever a key was held since the last lock, even one that already expired.
 
 **Encrypted collections.** `e` on a collection in the browser encrypts it with a password (asked twice): its notes are encrypted with the collection's key, with their titles pinned, and notes created in it, pasted into it or added with `:collection join` are encrypted too. Entering the collection or opening any of its notes asks for its password once and unlocks all of them. While a note belongs to the collection it cannot be decrypted on its own or given its own password (`:note decrypt` and `:note encrypt` are refused); remove it from the collection or decrypt the collection instead. A note that leaves the collection stays encrypted with the collection's password until the collection is decrypted (`e` again), and can then also be decrypted or given its own password; a collection that still protects notes cannot be deleted. Notes that were locked, or belong to another encrypted collection, keep their own protection.
 

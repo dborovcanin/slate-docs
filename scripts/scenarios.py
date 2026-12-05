@@ -351,8 +351,13 @@ def browser(s):
     s.key("ctrl+shift+b", pause=1.5)
     s.key("Escape", pause=0.5)
     s.key("Tab", pause=0.4)
-    # Down to the sailing collection.
-    for _ in range(17):
+    # Down to the sailing collection, past All notes and Unsorted; the list
+    # is sorted by name, ignoring case.
+    import sqlite3
+    db = sqlite3.connect(s.data / "slate/notes.db")
+    names = sorted((name for (name,) in db.execute("select name from collections")), key=str.lower)
+    db.close()
+    for _ in range(2 + names.index("sailing")):
         s.key("Down", pause=0.12)
     s.key("Tab", pause=0.6)
     for _ in range(4):
@@ -714,6 +719,55 @@ def tui_slash(s):
     s.stop("tui-slash")
 
 
+def journal(s):
+    """A meeting from the meeting template, then the journal on its day."""
+    s.gui({**GUI, "sidebar": True, "side_panel": "templates"})
+    s.record("journal")
+    s.wait(1.5)
+    command(s, "template meeting", pause=1.0)
+    s.type("Budget review", delay=55, pause=0.6)
+    s.key("Return", pause=0.8)
+    s.type("Ana, Marko", delay=55, pause=0.6)
+    s.key("Return", pause=0.8)
+    s.type("fri 14:00", delay=80, pause=1.0)
+    s.key("Return", pause=1.5)
+    s.type("Travel is over budget by 12%.", delay=45, pause=0.6)
+    s.key("ctrl+s", pause=0.8)
+    # From the title line, whose reminder is the meeting, the journal opens
+    # on the meeting's day.
+    s.key("ctrl+Home", pause=0.6)
+    command(s, "journal", pause=2.5)
+    s.wait(1.5)
+    s.stop("journal")
+
+
+def tui_journal(s):
+    """The terminal journal: a meeting's day, a captured line, the daily note."""
+    s.tui(["--new"])
+    s.record("tui-journal")
+    s.wait(0.8)
+    s.key("ctrl+e", pause=0.4)
+    s.type("template meeting", delay=60)
+    s.key("Return", pause=0.8)
+    s.type("Design sync", delay=60, pause=0.4)
+    s.key("Return", pause=0.6)
+    s.type("Ana", delay=60, pause=0.4)
+    s.key("Return", pause=0.6)
+    s.type("tue 10:00", delay=90, pause=0.8)
+    s.key("Return", pause=1.2)
+    s.key("ctrl+s", pause=0.6)
+    # From the title line, whose reminder is the meeting, the journal opens
+    # on the meeting's day.
+    s.key(*["Up"] * 6, pause=0.4)
+    s.key("F5", pause=1.8)
+    s.key("a", pause=0.4)
+    s.type("book the room", delay=70, pause=0.6)
+    s.key("Return", pause=1.2)
+    s.key("Return", pause=0.8)
+    s.key("Return", pause=2.5)
+    s.stop("tui-journal")
+
+
 def capture_shell(s):
     """Capture from the shell into today's note, then open it."""
     s.env["PS1"] = "$ "
@@ -831,4 +885,6 @@ SCENARIOS = {
     "tui-vim": tui_vim,
     "tui-tour": tui_tour,
     "capture": capture_shell,
+    "journal": journal,
+    "tui-journal": tui_journal,
 }

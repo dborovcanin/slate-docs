@@ -70,6 +70,8 @@ wrap = true
 status_hints = true
 date_format = "%Y-%m-%d"
 date_time_format = "%Y-%m-%d %H:%M"
+# First column of calendars: monday, sunday or saturday.
+week_start = "monday"
 variable_autocomplete_min_chars = 3
 
 [editor.modules]
@@ -281,6 +283,7 @@ With `background = "none"`, slate treats the background as dark when picking tex
 - `wrap`
 - `date_format`: daily note titles and the dates of notes older than a week in the browser and switcher
 - `date_time_format`: date-picker input, previews, inserted dates, reminders, and a note's modified and added times in the browser preview. Both GUI and TUI accept this format, with or without its clock suffix. Date-only insertion uses the date portion of this same pattern; natural input such as `in 3 weeks` still works.
+- `week_start`: the first day of the week in the desktop journal calendar and the date pickers of both apps. A weekday name, full or short (`sunday`, `sat`); anything else means Monday, the default.
 - `variable_autocomplete_min_chars`
 
 Behavior notes:
@@ -327,9 +330,16 @@ Behavior notes:
 `[daily]` keys:
 
 - `series` (default `daily`): identifies a daily-note series; each date maps to a stable ULID, independently of its title
-- `template` (default `"# {date}\n\n"`): body of a new daily note; `{date}` uses `[editor] date_format`
+- `template` (default `"# {date}\n\n"`): body of a new daily note; `{date}` uses `[editor] date_format`. `{weekday}` is the day's name (`Monday`). `{previous}` is a link to the previous daily note (the nearest earlier day that has one). `{tasks}` takes the unchecked checklist items of that note (with the lines indented under them), copied, not moved; an encrypted previous note gives none. `{agenda}` lists the reminders due that day, unless their line is a ticked checklist item, as unchecked items `- [ ] 09:30 call Ana [[note]]`. Other `{...}` text stays as written. For example `template = "# {date}, {weekday}\n\nAfter {previous}\n\n{agenda}{tasks}"`
 
 Daily notes are opened with `:today` or `slate today`, and `slate capture <text>` (or piped stdin) appends a `- HH:MM text` entry without opening the editor.
+
+## Journal
+
+`[journal]` keys:
+
+- `overdue_days` (default `14`, `0..366`): how long a missed reminder whose line is no ticked checklist item stays on the journal agenda and in `slate agenda`
+- `upcoming_days` (default `7`, `0..366`): how many days ahead the agenda lists reminders
 
 ## Special notes
 

@@ -110,6 +110,7 @@ nav:
           - links-and-graph.md
           - search.md
           - organizing.md
+          - journal.md
       - Making things:
           - diagrams.md
           - export-backup-email.md

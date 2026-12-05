@@ -16,7 +16,7 @@ This document defines variable and table-formula behavior in Slate.
 
 Variable names:
 
-- case-insensitive
+- case-sensitive: `Total` and `total` are two names; autocomplete finds a name typed in any case and inserts its own spelling
 - may include ASCII letters, digits, underscore, and spaces
 - internal spaces are normalized (multiple spaces collapse)
 - `true`, `false`, `yes`, `no`, `on` and `off` are values, never names
@@ -134,7 +134,7 @@ Values exported by one note can be referenced in another using its note ID, as i
 [[ID]].var_name
 ```
 
-`ID` is the note's full ID: its ULID, or `daily-YYYY-MM-DD` for a daily note. IDs are case-sensitive; the autocomplete inserts them. Variable name rules are identical to note-local variables (case-insensitive, spaces normalized).
+`ID` is the note's full ID: its ULID, or `daily-YYYY-MM-DD` for a daily note. IDs are case-sensitive; the autocomplete inserts them. Variable name rules are identical to note-local variables (case-sensitive, spaces normalized).
 
 Example:
 

@@ -9,6 +9,7 @@ Key tables by mode. The [Feature Guide](features.md) lists the same keys grouped
 | Key      | Action                                       |
 | -------- | -------------------------------------------- |
 | `F4` / `:info` | Current note information (from the editor) |
+| `F5` / `:journal` | Journal: month calendar and the picked day (terminal; from the editor) |
 | `F11` / `:read` | Read mode (from the editor) |
 | `Ctrl+Q` | Quit                                         |
 | `Ctrl+P` | Note switcher                                |
@@ -70,6 +71,7 @@ Key tables by mode. The [Feature Guide](features.md) lists the same keys grouped
 | `gd`                                                     | Follow wiki link, or go to the definition of the variable at the cursor |
 | `K`                                                      | Toggle linked-note preview; elsewhere, inspect the line's result        |
 | `]e` / `[e`                                              | Next / previous calc problem, with the reason                           |
+| `]d` / `[d`                                              | Next / previous daily note (`:day next` / `:day previous`)              |
 | `gx`                                                     | Preview image at cursor                                                 |
 | `gX`                                                     | Open image at cursor in the default viewer                              |
 | `?`                                                      | Keyboard shortcuts (the help list, with how each key works)             |
@@ -240,11 +242,37 @@ input stays open when confirmed; calendar navigation replaces typed input.
 | `PageUp` / `PageDown`, `Ctrl+ArrowLeft` / `Ctrl+ArrowRight` | Month |
 | `Alt+ArrowLeft` / `Alt+ArrowRight` | Hour |
 | `Alt+ArrowUp` / `Alt+ArrowDown` | Minute (1-minute steps) |
-| `Tab` / `Shift+Tab` | Switch focus between input and calendar |
+| `Tab` / `Shift+Tab` | Next / previous field: input, calendar, hour, minute (the terminal: input and calendar) |
+| `ArrowUp` / `ArrowDown` on the hour or minute | Step it (desktop); `ArrowLeft` / `ArrowRight` move between the two |
 | `Ctrl+T` | Toggle time for date insertion |
 | `Home` / `End`, `Ctrl+A` / `Ctrl+E` | Start / end of input |
 | `Backspace` / `Delete`, `Ctrl+W` / `Ctrl+U` | Edit input |
 | `Enter` / `Esc` | Confirm / cancel |
+
+## Journal (`F5`, `:journal`; terminal)
+
+Opens on the day of the cursor line's reminder, else the open daily note's day, else today.
+
+| Key | Action |
+| --- | --- |
+| `h` / `l`, `ArrowLeft` / `ArrowRight` | Previous / next day |
+| `j` / `k`, `ArrowDown` / `ArrowUp` | Next / previous week |
+| `PageUp` / `PageDown` | Previous / next month |
+| `t` | Today |
+| `d` | Open or create the picked day's daily note |
+| `a` | Capture a line; `Enter` adds `- HH:MM text` to the picked day's daily note, `Esc` drops it |
+| `Enter` / `Tab` | Into the day's list; there `j` / `k` pick, `Enter` opens, `Esc` returns |
+| `q`, `Esc`, `F5` | Close |
+
+## Template box (`:template`; terminal)
+
+| Key | Action |
+| --- | --- |
+| `Tab` | Complete the template name |
+| `Enter` | Take the name, or the field's answer; after the last one the note is made |
+| `Esc` | Cancel |
+
+While a meeting template asks **When**, type a time as `:remind` reads one (`fri 14:00`, `in 2h`); empty is now, without a reminder. The desktop app asks the same in its prompt.
 
 ## Command bar and text inputs
 

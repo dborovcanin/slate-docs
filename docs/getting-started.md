@@ -7,6 +7,8 @@
 | Open your last note | `slate-gui` | `slate` |
 | Start a new note | `Ctrl+N` | `slate --new` |
 | Open today's daily note | `:today` | `slate today` |
+| See your days and reminders | `:journal` | `F5`, `slate agenda` |
+| Make a note from a template | `:template meeting` | `:template meeting` |
 | Open a Markdown file | `slate-gui notes/plan.md` | `slate notes/plan.md` |
 | Open a note by its id | `slate-gui --id <id>` | `slate --id <id>` |
 

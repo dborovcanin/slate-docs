@@ -176,8 +176,19 @@ email_rotation = "daily-local"
 # Series name for daily notes (`slate today`, `:today`, `slate capture`).
 series = "daily"
 # Body of a new daily note. {date} is replaced with the date formatted by
-# [editor] date_format.
+# [editor] date_format, {weekday} with the day's name, {previous} with a link
+# to the previous daily note, {tasks} with that note's open tasks and
+# {agenda} with the day's reminders as a checklist.
 template = "# {date}\n\n"
+# For example:
+# template = "# {date}, {weekday}\n\nAfter {previous}\n\n## Agenda\n{agenda}\n## Tasks\n{tasks}"
+
+[journal]
+# Days a missed, unticked reminder stays on the agenda (`:journal`,
+# `slate agenda`). Range: 0..366
+overdue_days = 14
+# Days ahead the agenda lists reminders. Range: 0..366
+upcoming_days = 7
 
 [imap]
 # IMAP server host.

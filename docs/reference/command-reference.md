@@ -28,6 +28,11 @@ Every command-bar command with its aliases. For what each feature does and its k
 | Command | Aliases | Purpose |
 | --- | --- | --- |
 | `today` | `daily` | Open today's daily note, creating it from the `[daily]` template |
+| `yesterday` | | Open yesterday's daily note, creating it from the `[daily]` template |
+| `tomorrow` | | Open tomorrow's daily note, creating it from the `[daily]` template |
+| `day previous` | `dp` | Go to the previous existing daily note; also `[d` |
+| `day next` | `dn` | Go to the next existing daily note; also `]d` |
+| `journal` | `calendar`, `agenda` | Month calendar with daily notes, saved notes and reminders; also F5 in the terminal |
 | `browse` | `explore`, `files` | Open the collection browser (`t` edits tags, `T` filters by tag) |
 | `info` | `note info` | Show the current note’s tags, collections, saved dates and encryption; also F4 |
 | `inspect` | | Show what the result on the cursor line was computed from; also `K` in Normal mode off a link |
@@ -38,6 +43,15 @@ Every command-bar command with its aliases. For what each feature does and its k
 | `date` | | Insert a picked date |
 | `remind` | `alarm` | Set a reminder for the current line |
 | `remind toggle` | | Remove the line's reminder, or set one if there is none |
+
+## Templates
+
+| Command | Aliases | Purpose |
+| --- | --- | --- |
+| `template [name]` | | New note from a template; asks for its `{?Name}` fields. Without a name, asks which (Tab completes in the terminal) |
+| `template edit [name]` | | Open a template file to edit it |
+| `template new <name>` | | Create a template and open it |
+| `template delete <name>` | | Delete a template |
 
 ## Formatting and lists
 

@@ -211,10 +211,18 @@ in one shows up in the other within a second. No accounts, no cloud.
 
     ---
 
-    Collections, tags, pins, the browser, version history, daily notes and
-    quick capture from the shell.
+    Collections, tags, pins, the browser and version history.
 
     [:octicons-arrow-right-24: Organizing](organizing.md)
+
+-   :material-calendar-month-outline:{ .lg .middle } __Journal and templates__
+
+    ---
+
+    Daily notes, a calendar of your days with an agenda, quick capture from
+    the shell, and templates for meetings and projects.
+
+    [:octicons-arrow-right-24: Journal, daily notes and templates](journal.md)
 
 -   :material-vector-square:{ .lg .middle } __Diagrams__
 

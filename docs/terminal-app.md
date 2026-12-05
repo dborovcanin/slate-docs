@@ -80,6 +80,7 @@ slate --new                # start a new note
 slate notes/plan.md        # edit a Markdown file in place
 slate today                # today's daily note
 slate capture buy milk     # add a line to today's note without opening Slate
+slate agenda               # print overdue and upcoming reminders
 cmd | slate append         # append output to the last edited note
 slate --list               # list notes
 slate imap-sync            # pull new email once
@@ -87,5 +88,5 @@ slate mcp                  # serve notes to AI assistants
 slate run <script>         # run one of your scripts on stdin
 ```
 
-See [Organizing](organizing.md#daily-notes-and-quick-capture) for
-capture and append, and [AI](ai.md) for `slate mcp`.
+See [Journal, daily notes and templates](journal.md#quick-capture) for
+capture, append and the agenda, and [AI](ai.md) for `slate mcp`.
