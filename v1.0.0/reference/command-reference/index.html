@@ -700,6 +700,8 @@
       
         
       
+        
+      
     
     
     
@@ -816,6 +818,34 @@
     
   
     Organizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journal, daily notes and templates
   
 
     
@@ -1452,6 +1482,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#formatting-and-lists" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1860,6 +1901,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#formatting-and-lists" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2100,6 +2152,31 @@
 <td>Open today's daily note, creating it from the <code>[daily]</code> template</td>
 </tr>
 <tr>
+<td><code>yesterday</code></td>
+<td></td>
+<td>Open yesterday's daily note, creating it from the <code>[daily]</code> template</td>
+</tr>
+<tr>
+<td><code>tomorrow</code></td>
+<td></td>
+<td>Open tomorrow's daily note, creating it from the <code>[daily]</code> template</td>
+</tr>
+<tr>
+<td><code>day previous</code></td>
+<td><code>dp</code></td>
+<td>Go to the previous existing daily note; also <code>[d</code></td>
+</tr>
+<tr>
+<td><code>day next</code></td>
+<td><code>dn</code></td>
+<td>Go to the next existing daily note; also <code>]d</code></td>
+</tr>
+<tr>
+<td><code>journal</code></td>
+<td><code>calendar</code>, <code>agenda</code></td>
+<td>Month calendar with daily notes, saved notes and reminders; also F5 in the terminal</td>
+</tr>
+<tr>
 <td><code>browse</code></td>
 <td><code>explore</code>, <code>files</code></td>
 <td>Open the collection browser (<code>t</code> edits tags, <code>T</code> filters by tag)</td>
@@ -2148,6 +2225,38 @@
 <td><code>remind toggle</code></td>
 <td></td>
 <td>Remove the line's reminder, or set one if there is none</td>
+</tr>
+</tbody>
+</table>
+<h2 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Aliases</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>template [name]</code></td>
+<td></td>
+<td>New note from a template; asks for its <code>{?Name}</code> fields. Without a name, asks which (Tab completes in the terminal)</td>
+</tr>
+<tr>
+<td><code>template edit [name]</code></td>
+<td></td>
+<td>Open a template file to edit it</td>
+</tr>
+<tr>
+<td><code>template new &lt;name&gt;</code></td>
+<td></td>
+<td>Create a template and open it</td>
+</tr>
+<tr>
+<td><code>template delete &lt;name&gt;</code></td>
+<td></td>
+<td>Delete a template</td>
 </tr>
 </tbody>
 </table>

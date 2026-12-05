@@ -700,6 +700,8 @@
       
         
       
+        
+      
     
     
     
@@ -816,6 +818,34 @@
     
   
     Organizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journal, daily notes and templates
   
 
     
@@ -1439,6 +1469,17 @@
     <span class="md-ellipsis">
       
         Daily notes, capture and pipe append
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
       
     </span>
   </a>
@@ -2233,6 +2274,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#editing-and-markdown-helpers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2705,6 +2757,7 @@
 </li>
 <li><a href="#command-line-entry-points">Command line entry points</a></li>
 <li><a href="#daily-notes-capture-and-pipe-append">Daily notes, capture and pipe append</a></li>
+<li><a href="#templates">Templates</a></li>
 <li><a href="#editing-and-markdown-helpers">Editing and markdown helpers</a><ul>
 <li><a href="#insert-menu">Insert menu</a></li>
 </ul>
@@ -2897,14 +2950,16 @@ open it with Slate 0.8.0, run <code>:backup export md &lt;directory&gt;</code>, 
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>slate today                  open today's daily note
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>slate capture [text...]      add a timestamped entry to today's daily note and exit
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>cmd | slate capture          capture piped stdin
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>cmd | slate append [--id &lt;note-id&gt;]   append stdin to a note and exit
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>slate imap-sync              pull new mail once and exit
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>slate mcp                    serve notes to MCP clients over stdio (needs [mcp] enabled = true)
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>slate --help | -h
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>slate agenda                 print overdue and upcoming reminders and exit
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>cmd | slate append [--id &lt;note-id&gt;]   append stdin to a note and exit
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>slate imap-sync              pull new mail once and exit
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>slate mcp                    serve notes to MCP clients over stdio (needs [mcp] enabled = true)
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>slate --help | -h
 </code></pre></div>
 <h2 id="daily-notes-capture-and-pipe-append">Daily notes, capture and pipe append<a class="headerlink" href="#daily-notes-capture-and-pipe-append" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Daily notes</strong>: <code>slate today</code> or <code>:today</code> (alias <code>:daily</code>) opens today's note, creating it from the <code>[daily]</code> template (<code>series</code>, default <code>daily</code>; <code>template</code>, default <code>"# {date}\n\n"</code>). The cursor lands at the end, ready to type.</li>
+<li><strong>Daily notes</strong>: <code>slate today</code> or <code>:today</code> (alias <code>:daily</code>) opens today's note, creating it from the <code>[daily]</code> template (<code>series</code>, default <code>daily</code>; <code>template</code>, default <code>"# {date}\n\n"</code>). A <code>{tasks}</code> in the template brings the previous daily note's unchecked tasks into each new one, copied, with the lines under them; <code>{weekday}</code> names the day, <code>{previous}</code> links the previous daily note and <code>{agenda}</code> lists the day's reminders as a checklist (see <code>docs/configuration.md</code>). The cursor lands at the end, ready to type. <code>:yesterday</code> and <code>:tomorrow</code> open (or create) those days' notes. <code>]d</code> / <code>[d</code> in Normal mode, or <code>:day next</code> / <code>:day previous</code> (<code>:dn</code> / <code>:dp</code>), go to the next or previous daily note that exists, skipping days without one; from a note that is no daily note they start at today and land on today's note when there is one.</li>
+<li><strong>Journal</strong>: <code>:journal</code> (aliases <code>:calendar</code>, <code>:agenda</code>) shows a month calendar beside one day's notes. It opens on the day of the reminder on the cursor line, else on the open daily note's day, else on today. In the terminal, <code>F5</code> opens it too, full screen: a day with a daily note or saved notes carries a dot, and a second dot when reminders fall due (weeks start on <code>[editor] week_start</code>). The picked day lists its daily note (or Create the daily note), its reminders and the notes saved that day; today also lists Overdue reminders (the last 14 days, unless ticked) and Upcoming ones (the next 7 days); <code>[journal] overdue_days</code> and <code>upcoming_days</code> change both windows. <code>slate agenda</code> prints the same two lists and exits, for cron jobs, status bars and shell prompts: one line per reminder with its time (<code>[editor] date_time_format</code>), its line and its note's title, and nothing when no reminder is due. <code>h</code>/<code>l</code> or Left/Right move a day, <code>j</code>/<code>k</code> or Down/Up a week, Page Up/Down a month, <code>t</code> returns to today and <code>d</code> opens or creates the picked day's daily note. <code>a</code> types a line into the footer; Enter adds it to the picked day's daily note as <code>- HH:MM text</code> (the current time, creating the note), as <code>slate capture</code> does for today, and Escape drops it. While that note is open with unsaved edits, they are saved first, and the open note shows the new line. Enter or Tab moves into the day's list, where <code>j</code>/<code>k</code> pick, Enter opens the note (a reminder at its line) and Escape returns to the calendar. <code>q</code>, Escape or <code>F5</code> closes. The desktop app's <code>:journal</code> opens its Journal panel (see <code>docs/gui.md</code>).</li>
 <li><strong>Quick capture</strong>: <code>slate capture buy milk</code> appends a <code>- HH:MM buy milk</code> line to today's daily note without opening the editor. With no text it reads piped stdin, so any command output can be captured:</li>
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>slate<span class="w"> </span>capture<span class="w"> </span>call<span class="w"> </span>the<span class="w"> </span>bank<span class="w"> </span>at<span class="w"> </span><span class="m">3</span>
@@ -2916,6 +2971,56 @@ open it with Slate 0.8.0, run <code>:backup export md &lt;directory&gt;</code>, 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>wttr.in/?format<span class="o">=</span><span class="m">3</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>slate<span class="w"> </span>append
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>make<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>slate<span class="w"> </span>append<span class="w"> </span>--id<span class="w"> </span>01HX4VHR...
 </code></pre></div>
+<h2 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h2>
+<p>Templates are Markdown files in the <code>templates</code> folder beside <code>config.toml</code> (<code>~/.config/slate/templates/&lt;name&gt;.md</code> on Linux). They are kept apart from notes: search, the journal, the graph, backlinks and query blocks never see them. The folder is made on first use with three examples (<code>meeting</code>, <code>project</code>, <code>weekly-review</code>); a folder emptied by hand stays empty.</p>
+<ul>
+<li><code>:template meeting</code> makes a new note from a template in the working collection, asking first for each <code>{?Name}</code> field. <code>:template</code> alone asks which template (in the terminal, Tab completes a name). One undo takes the text back out.</li>
+<li>The desktop app lists them in its Templates panel on the rail (see <code>docs/gui.md</code>).</li>
+<li><code>:template edit &lt;name&gt;</code> opens the file to edit it (as <code>slate path/to/file.md</code> would), <code>:template new &lt;name&gt;</code> creates one and opens it, <code>:template delete &lt;name&gt;</code> deletes it.</li>
+</ul>
+<p>A template's text may hold:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{date}</code></td>
+<td>Today, in <code>[editor] date_format</code></td>
+</tr>
+<tr>
+<td><code>{time}</code></td>
+<td>The time, <code>HH:MM</code></td>
+</tr>
+<tr>
+<td><code>{weekday}</code></td>
+<td>The day's name, such as <code>Monday</code></td>
+</tr>
+<tr>
+<td><code>{?Name}</code></td>
+<td>What you type when asked for <code>Name</code>; a field used twice is asked once</td>
+</tr>
+<tr>
+<td><code>{cursor}</code></td>
+<td>Where the cursor lands; the end without one</td>
+</tr>
+</tbody>
+</table>
+<p>Other <code>{...}</code> text stays as written. A template may start with a header block of <code>key: value</code> lines between <code>---</code> lines; it is not copied into the note. Two keys make a meeting template, as the <code>meeting</code> example is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>---
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>when: ask
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>log: daily
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>---
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a># {?Topic}
+</code></pre></div>
+<ul>
+<li><code>when: ask</code> asks <strong>When</strong> after the fields, as <code>:remind</code> reads a time (<code>fri 14:00</code>, <code>in 2h</code>, <code>2026-12-10 9:30</code>). The note gets a reminder on its first line then, so the meeting shows on that day in the journal, under Upcoming, in <code>slate agenda</code> and in that day's <code>{agenda}</code>. <code>{date}</code>, <code>{time}</code> and <code>{weekday}</code> take that time. Left empty, the note is for now, without a reminder.</li>
+<li><code>log: daily</code> adds <code>- HH:MM [[note]]</code> to the daily note of that day (made from the <code>[daily]</code> template when missing), so the daily note lists the meeting and the meeting's backlinks show the day.</li>
+</ul>
+<p>Unknown keys are ignored.</p>
 <h2 id="editing-and-markdown-helpers">Editing and markdown helpers<a class="headerlink" href="#editing-and-markdown-helpers" title="Permanent link">&para;</a></h2>
 <p>Markdown stays raw text; styling is drawn in place (no preview pane).</p>
 <ul>
@@ -3322,7 +3427,7 @@ restores the original cursor and scroll position.</p>
 <tr>
 <td><code>has:</code></td>
 <td><code>has:budget</code>, <code>has:"due date"</code></td>
-<td>The note assigns that variable with <code>:=</code> (name ignoring case and extra spaces; not in code blocks); protected notes never match. A result opens at the definition in effect (the last), unless a <code>contains:</code> operand placed it</td>
+<td>The note assigns that variable with <code>:=</code> (exact name, as calc reads it, ignoring extra spaces; not in code blocks); protected notes never match. A result opens at the definition in effect (the last), unless a <code>contains:</code> operand placed it</td>
 </tr>
 <tr>
 <td><code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>-</code>, parentheses</td>
@@ -3407,13 +3512,13 @@ restores the original cursor and scroll position.</p>
 <p>A fenced <code>diagram</code> block describes boxes and connectors, one element per line.
 It stays plain Markdown text: undo, history, search, sync and export treat it
 like any other code block.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="sb">```diagram</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="s">node api rect 0 0 140 60 "API server" fill=#dae8fc stroke=#6c8ebf</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="s">node db cylinder 260 0 110 80 "Postgres"</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="s">node q rhombus 40 140 120 80 "Cached?"</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="s">edge e1 api db "SQL"</span>
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="s">edge e2 api q route=orthogonal points=100,120</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="sb">```diagram</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="s">node api rect 0 0 140 60 "API server" fill=#dae8fc stroke=#6c8ebf</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="s">node db cylinder 260 0 110 80 "Postgres"</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="s">node q rhombus 40 140 120 80 "Cached?"</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="s">edge e1 api db "SQL"</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="s">edge e2 api q route=orthogonal points=100,120</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="sb">```</span>
 </code></pre></div>
 <ul>
 <li><code>node &lt;id&gt; &lt;shape&gt; &lt;x&gt; &lt;y&gt; &lt;w&gt; &lt;h&gt; ["label"] [key=value | flag]...</code></li>
@@ -3632,9 +3737,9 @@ in the note. A gesture whose block changed meanwhile (moved, edited, or no
 longer a diagram) is refused and the canvas reloads.</p>
 <h2 id="inline-calculations">Inline calculations<a class="headerlink" href="#inline-calculations" title="Permanent link">&para;</a></h2>
 <p>Lines that evaluate show a ghost result on the right; non-math lines stay quiet.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>200 * 1.19              → 238
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>50 kg to lbs            → 110.231 lb
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>sqrt(144) + 3^2         → 21
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>200 * 1.19              → 238
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>50 kg to lbs            → 110.231 lb
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>sqrt(144) + 3^2         → 21
 </code></pre></div>
 <ul>
 <li>Arithmetic, percentages, unit conversions and everything <a href="https://github.com/printfn/fend">fend</a> evaluates.</li>
@@ -3669,14 +3774,14 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <code>3434.5 kg</code> is a number, not nested list numbering; nested numbering such as
 <code>2.1</code> is recognized on indented lines.</p>
 <h3 id="clock-times">Clock times<a class="headerlink" href="#clock-times" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>09:10-11:45                → 2h 35min
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>09:10-11:45 + 13:00-17:30  → 7h 5min
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>11:45 - 09:10              → 2h 35min
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>09:10 + 2h 30min           → 11:40
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>9am-5pm - 30min            → 7h 30min
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>22:00-02:00                → 4h
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>(17:00 - 09:00) / 3        → 2h 40min
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>10:30-11:00 standup        → 30min
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>09:10-11:45                → 2h 35min
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>09:10-11:45 + 13:00-17:30  → 7h 5min
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>11:45 - 09:10              → 2h 35min
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>09:10 + 2h 30min           → 11:40
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>9am-5pm - 30min            → 7h 30min
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>22:00-02:00                → 4h
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>(17:00 - 09:00) / 3        → 2h 40min
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>10:30-11:00 standup        → 30min
 </code></pre></div>
 <ul>
 <li>Clock times: <code>09:10</code>, <code>9:10:30</code>, <code>9:10pm</code> / <code>9:10 pm</code>, <code>9am</code> (a bare hour needs <code>am</code>/<code>pm</code> attached, so <code>5 pm</code> stays picometres), <code>24:00</code>.</li>
@@ -3688,14 +3793,14 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <li><code>:sum</code> / <code>:avg</code> do not add up ranges yet.</li>
 </ul>
 <h3 id="dates">Dates<a class="headerlink" href="#dates" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>due := 2026-12-24
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>start := 2026-12-01
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>due - start                → 23 days
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>due + 3 days               → 2026-12-27
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>due - 2 weeks              → 2026-12-10
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>(due - start) to weeks     → approx. 3.2857142857 weeks
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>due - today                → 23 days (on 2026-12-01)
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>today + 1 week             → 2026-12-08
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>due := 2026-12-24
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>start := 2026-12-01
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>due - start                → 23 days
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>due + 3 days               → 2026-12-27
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>due - 2 weeks              → 2026-12-10
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>(due - start) to weeks     → approx. 3.2857142857 weeks
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>due - today                → 23 days (on 2026-12-01)
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>today + 1 week             → 2026-12-08
 </code></pre></div>
 <ul>
 <li>
@@ -3709,11 +3814,11 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <li>A variable assigned a date in another spelling (<code>12/24/2026</code> with the default format) has no value, and the problem names the spellings that work.</li>
 </ul>
 <h3 id="text-and-true-or-false">Text and true or false<a class="headerlink" href="#text-and-true-or-false" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>status := "active"
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>done := yes
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>status                     → active
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>copy := status             → active
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>done                       → true
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>status := "active"
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>done := yes
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>status                     → active
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>copy := status             → active
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>done                       → true
 </code></pre></div>
 <ul>
 <li>Text is written in double quotes, at most 200 characters; <code>\"</code> writes a quote and <code>\\</code> a backslash. A line shows it without quotes. An unquoted word is a variable name.</li>
@@ -3723,10 +3828,10 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 </ul>
 <h2 id="variables-and-cross-note-variables">Variables and cross-note variables<a class="headerlink" href="#variables-and-cross-note-variables" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Assign with <code>name := expression</code>; reference by name anywhere in the note. Names are case-insensitive and may contain spaces.</li>
+<li>Assign with <code>name := expression</code>; reference by name anywhere in the note. Names are case-sensitive (<code>Total</code> and <code>total</code> are two names) and may contain spaces; autocomplete finds a name typed in any case and inserts its spelling.</li>
 <li>Dependents update as definitions change; values keep their unit, currency or duration (<code>len := 3 m to km</code> holds <code>0.003 km</code>), and ten decimals.</li>
 <li><code>gd</code> (Normal) on a variable jumps to its definition (the last assignment, the one in effect). On <code>[[id]].name</code> it opens the other note at that definition.</li>
-<li><code>]e</code> / <code>[e</code> (Normal) or <code>:problem next</code> / <code>:problem previous</code> (<code>:pn</code> / <code>:pp</code>) go to the next or previous line whose calculation failed, wrapping around the note, and the status bar says why: <code>x cannot be calculated</code>, <code>a depends on itself</code>, <code>b has no value</code>, <code>price is not a number</code>, <code>linked note not found: [[id]]</code> or <code>Costs does not define nope</code>, with <code>(2 of 5)</code>. The note is evaluated once on a worker when first asked, then again only after it, the calc settings or other notes' values change. A line that is plain text to calc, such as <code>5 kg + 3 m</code>, is not counted. On a failed line, <code>K</code> or <code>:inspect</code> shows the same reasons. The desktop app also has <strong>Calc → Next / Previous calc problem</strong>.</li>
+<li><code>]e</code> / <code>[e</code> (Normal) or <code>:problem next</code> / <code>:problem previous</code> (<code>:pn</code> / <code>:pp</code>) go to the next or previous line whose calculation failed, wrapping around the note, and the status bar says why: <code>x cannot be calculated</code>, <code>a depends on itself</code>, <code>b has no value</code>, <code>price is not a number</code>, <code>linked note not found: [[id]]</code> or <code>Costs does not define nope</code>, with <code>(2 of 5)</code>. A name written in another case than its definition, such as <code>total + 1</code> beside <code>Total := 5</code>, says <code>total is not defined; did you mean Total?</code> (also for <code>[[id]].name</code>). The note is evaluated once on a worker when first asked, then again only after it, the calc settings or other notes' values change. A line that is plain text to calc, such as <code>5 kg + 3 m</code>, is not counted. On a failed line, <code>K</code> or <code>:inspect</code> shows the same reasons. The desktop app also has <strong>Calc → Next / Previous calc problem</strong>.</li>
 <li><code>K</code> (Normal, off a link) or <code>:inspect</code> on a line with a result shows what it was computed from: each variable it reads with its value and where it is defined (a line of this note, or another note for <code>[[id]].name</code>), and the exchange rates used when more than one currency is involved. <code>Enter</code> (or a click, in the desktop app) jumps to the selected definition; <code>Esc</code> closes. The desktop app also has <strong>Calc → Inspect result</strong>.</li>
 <li>Variable names are highlighted; an autocomplete popup appears after <code>[editor] variable_autocomplete_min_chars</code> (default 3) characters.</li>
 <li>Another note's variable: <code>[[ID]].name</code> (needs the <code>cross_note</code> module); typing <code>[[ID]].</code> suggests that note's variables.</li>
@@ -3756,53 +3861,53 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <p>Full rules: <a href="../variables/">Variables Specification</a>.</p>
 <h3 id="totals-across-notes">Totals across notes<a class="headerlink" href="#totals-across-notes" title="Permanent link">&para;</a></h3>
 <p>A fenced <code>query</code> block totals a variable over the notes a search matches:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="sb">```query</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s">from #trip AND coll:"2026"</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s">where budget &gt; 500 EUR</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s">sum budget</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s">avg nights</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="s">max budget</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="s">count</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sb">```query</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s">from #trip AND coll:"2026"</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s">where budget &gt; 500 EUR</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s">sum budget</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s">avg nights</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">max budget</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s">count</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="sb">```</span>
 </code></pre></div>
 <p>A block can also list the notes as rows, here the unfinished projects due within a week:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sb">```query</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s">from #project</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s">where done = no</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s">where due &lt;= today + 7 days</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="s">table title, owner, due</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">sort due</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="sb">```query</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="s">from #project</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="s">where done = no</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="s">where due &lt;= today + 7 days</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="s">table title, owner, due</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="s">sort due</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="sb">```</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>title            │ owner │ due
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>─────────────────┼───────┼───────────
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Website redesign │ Ana   │ 2026-12-04
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Tax return       │ Marko │ 2026-12-06
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>title            │ owner │ due
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>─────────────────┼───────┼───────────
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>Website redesign │ Ana   │ 2026-12-04
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>Tax return       │ Marko │ 2026-12-06
 </code></pre></div>
 <p>More blocks over the same kind of notes:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="sb">```query</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="s">from #project</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="s">where status = "active"</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="s">sum spent          → 160 h</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="s">max due            → 2027-02-01</span>
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="s">count              → 3</span>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="sb">```</span>
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
-<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="sb">```query</span>
-<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="s">from #book</span>
-<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="s">where rating &gt;= 4</span>
-<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="s">table title, author, pages, finished</span>
-<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="s">sort finished desc</span>
-<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="s">limit 3</span>
-<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="s">avg pages          → 322.3333333333</span>
-<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="sb">```</span>
-<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>
-<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="sb">```query</span>
-<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="s">from has:owner</span>
-<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="s">where owner = "Ana"</span>
-<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="s">table title, status, spent</span>
-<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="s">sort spent desc</span>
-<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="sb">```query</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s">from #project</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="s">where status = "active"</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s">sum spent          → 160 h</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s">max due            → 2027-02-01</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s">count              → 3</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="sb">```</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="sb">```query</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="s">from #book</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="s">where rating &gt;= 4</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="s">table title, author, pages, finished</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="s">sort finished desc</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="s">limit 3</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="s">avg pages          → 322.3333333333</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="sb">```</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="sb">```query</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="s">from has:owner</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="s">where owner = "Ana"</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="s">table title, status, spent</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="s">sort spent desc</span>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="sb">```</span>
 </code></pre></div>
 <p>The first totals active projects only; the second lists the three books finished last that were rated 4 or more; the third lists everything one person owns, whatever it is tagged, since <code>has:</code> finds every note defining the variable.</p>
 <ul>
@@ -3923,7 +4028,7 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 </tr>
 </tbody>
 </table>
-<p>Date picker: type <code>tomorrow</code>, <code>next friday 10 pm</code>, or <code>in 3 weeks</code> in its input. Left/right arrows move the input caret. <code>Tab</code> switches focus between the input and calendar. With calendar focus, arrows move by day/week, <code>PageUp</code>/<code>PageDown</code> (or <code>Ctrl+ArrowLeft</code>/<code>Ctrl+ArrowRight</code>) by month, <code>Alt+ArrowLeft</code>/<code>Alt+ArrowRight</code> by hour, and <code>Alt+ArrowUp</code>/<code>Alt+ArrowDown</code> by one minute. <code>Ctrl+T</code> toggles time, <code>Enter</code> confirms, and <code>Esc</code> cancels. Typed dates and the calendar share the configured formats.</p>
+<p>Date picker: type <code>tomorrow</code>, <code>next friday 10 pm</code>, <code>in 3 weeks</code>, <code>in 6 months</code>, <code>in 2 years</code>, <code>march 2028</code> (its first day) or <code>2028</code> (this day in that year) in its input. Left/right arrows move the input caret. <code>Tab</code> moves from the input to the date line (the picked date, such as <code>05. December 2026.</code>), then the calendar. On the date line Left/Right pick its day, month or year (in the accent colour, in the date format's order; the hint line names these keys while it has focus) and Up/Down change that part. With calendar focus, arrows move by day/week, <code>PageUp</code>/<code>PageDown</code> (or <code>Ctrl+ArrowLeft</code>/<code>Ctrl+ArrowRight</code>) by month, <code>Shift+PageUp</code>/<code>Shift+PageDown</code> (or <code>[</code>/<code>]</code> in the terminal, whose emulator may keep Shift+PageUp for scrollback) by year, <code>Alt+ArrowLeft</code>/<code>Alt+ArrowRight</code> by hour, and <code>Alt+ArrowUp</code>/<code>Alt+ArrowDown</code> by one minute. <code>Ctrl+T</code> toggles time, <code>Enter</code> confirms, and <code>Esc</code> cancels. Typed dates and the calendar share the configured formats.</p>
 <p>Reminders show as a ghost on their line and fire a desktop notification (<code>notify-send</code>) when due; setting and removing them is undoable.</p>
 <h2 id="lookup">Lookup<a class="headerlink" href="#lookup" title="Permanent link">&para;</a></h2>
 <table>
@@ -4066,7 +4171,7 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <p>The browser footer shows only the main actions. Press <code>a</code> for <strong>Actions</strong> or <code>?</code> for contextual shortcuts: choose with Up/Down (or j/k), run with Enter, and close with Esc. Existing direct shortcuts still work. The popup follows the focused note or collection, exposes batch actions when notes are selected, and keeps deletion behind its existing confirmation.</p>
 <p><code>Ctrl+B</code>, <code>-</code> in Normal mode, or <code>:browse</code> (<code>:explore</code>, <code>:files</code>) opens a full-screen browser in three columns, like the yazi file manager: collections on the left, the notes of the open collection in the middle and a preview of the hovered note (title, age, collections, tags and the start of the body) on the right. <code>All notes</code> and <code>Unsorted</code> (notes in no collection) sit above the collections. It opens on the working collection with the current note hovered and title search focused. Type to filter immediately, or press <code>Esc</code> to navigate.</p>
 <p><code>Ctrl+F</code> (or <code>Ctrl+/</code>) searches note text inside the open collection. Hits show the line they matched on, the preview scrolls to that line with the search terms highlighted, and <code>Enter</code> opens the note there. Title filtering, text search, and tag filtering use the same bordered input style above the results.</p>
-<p>Tags classify notes across collections (for example <code>meeting</code> or <code>idea</code>); collections provide the workspace and defaults for new notes. On the terminal notes list, <code>t</code> edits the hovered note's comma-separated tags: <code>Enter</code> replaces its tags, an empty input removes them all, and <code>Esc</code> cancels. Marked notes are unaffected. Tags are saved immediately as metadata, independently of note text and its undo history. The terminal preview wraps tags across at most three lines, with an additional overflow indicator when needed, while reserving space for the note text.</p>
+<p>Tags classify notes across collections (for example <code>meeting</code> or <code>idea</code>); collections provide the workspace and defaults for new notes. On the terminal notes list, <code>t</code> edits the hovered note's comma-separated tags: <code>Enter</code> replaces its tags, an empty input removes them all, and <code>Esc</code> cancels. Marked notes are unaffected. Tags are saved immediately as metadata, independently of note text and its undo history. A tag that no note and no collection default uses any more is deleted. A collection's default tags are set with <code>:collection update &lt;name&gt;</code> in the terminal, or <strong>Default tags…</strong> on its right-click menu in the desktop app. The terminal preview wraps tags across at most three lines, with an additional overflow indicator when needed, while reserving space for the note text.</p>
 <p>From the editor, <code>:tag add work</code> and <code>:tag remove work</code> add or remove one tag on the open note (names match in any case; spaces are part of the name, commas are refused). Without a name, both open the note's Organize dialog, as do <code>:tag</code> and <code>:organize</code>, <em>Organize…</em> in the GUI note header, or clicking a tag or the collections label there. The dialog lists the note's tags (or, after Tab, its collections) first and marked, then every other one; typing searches and offers to create a new tag, Enter adds or removes the highlighted row, and Esc returns to the note. File-backed notes have no tags.</p>
 <p><code>T</code> accepts comma-separated exact tags (for example <code>work, urgent</code>), requiring every tag to match (AND). Matching ignores letter case, including Unicode and surrounding spaces; spaces within a tag are preserved. The tag filter combines with the open collection, <code>/</code> title filtering, and <code>Ctrl+F</code> text search. The header shows <code>tags: work AND urgent</code>; an unknown tag gives an empty list. Set an empty tag filter or press <code>Esc</code> after clearing any selection and title filter or leaving text search to clear it. The filter survives changing collections, and resets when the browser closes. Collection counts still show total membership. New notes receive collection default tags, not the active browser filter.</p>
 <p>A note can belong to several collections, so notes are copied into collections rather than moved like files: <code>y</code> then <code>p</code> adds a note to another collection, <code>x</code> then <code>p</code> moves it out of the collection it was cut from, and <code>d</code> removes it from the open collection without deleting it. <code>u</code> undoes the last of these.</p>
@@ -4206,7 +4311,7 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 </tbody>
 </table>
 <p>Both ask for the password in a masked dialog, and encrypting asks for it twice.</p>
-<p>An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password. After 15 minutes without input (<code>[editor.security] unlock_minutes</code>), every encrypted note and collection locks again: pending edits are saved first, and the open note asks for its password before it shows again. If the open note's key expired before its edits could be saved, they (text and reminders) are hidden with the note and come back, unsaved and undoable, once its password is entered, for each note this happened to; quitting before that drops them. Previews of a note that was unlocked close whenever a key was held since the last lock, even one that already expired.</p>
+<p>An encrypted note's text and history are sealed with its own random key, and the password only unlocks that key, so changing a password does not rewrite the note. Its title stays visible (encrypting pins it; rename it to something vaguer, or clear it to show "Encrypted note"). Renaming an encrypted note asks for its password first. Opening one asks for the password. Encrypting a note that already had text also clears that text from free space in the database, the search index and the write-ahead log; copies made earlier (backups, exports) keep it. After 15 minutes without input (<code>[editor.security] unlock_minutes</code>; time the computer slept counts), every encrypted note and collection locks again: pending edits are saved first, and the open note asks for its password before it shows again. If the open note's key expired before its edits could be saved, they (text and reminders) are hidden with the note and come back, unsaved and undoable, once its password is entered, for each note this happened to; quitting before that drops them. Opened copies of its images are removed, the terminal forgets yanked text, macros and the last change (the system clipboard keeps what was copied), and previews of a note that was unlocked close whenever a key was held since the last lock, even one that already expired.</p>
 <p><strong>Encrypted collections.</strong> <code>e</code> on a collection in the browser encrypts it with a password (asked twice): its notes are encrypted with the collection's key, with their titles pinned, and notes created in it, pasted into it or added with <code>:collection join</code> are encrypted too. Entering the collection or opening any of its notes asks for its password once and unlocks all of them. While a note belongs to the collection it cannot be decrypted on its own or given its own password (<code>:note decrypt</code> and <code>:note encrypt</code> are refused); remove it from the collection or decrypt the collection instead. A note that leaves the collection stays encrypted with the collection's password until the collection is decrypted (<code>e</code> again), and can then also be decrypted or given its own password; a collection that still protects notes cannot be deleted. Notes that were locked, or belong to another encrypted collection, keep their own protection.</p>
 <p>Reminders of an encrypted note store generic text rather than their line's, and stay on their line numbers; decrypting the note gives them their lines' text again. Images attached to an encrypted note are sealed with its key too and show only while it is unlocked. An encrypted note shares no variables: <code>[[id]].name</code> references to it stay unresolved, and <code>:problem</code> says the note is encrypted. It can still read other notes' variables.</p>
 <p><code>[editor.security] encrypt_notes = true</code> encrypts new notes by default using the password in <code>password_env</code>. Not available for file-backed notes.</p>
@@ -4298,13 +4403,13 @@ the expression-aware <code>:sum</code> / <code>:avg</code> commands. An unindent
 <p>Type to filter headings with case-insensitive fuzzy matching. Use Up/Down or <code>Ctrl+N</code>/<code>Ctrl+P</code> to choose, Page Up/Down to move ten headings, and Enter to jump. Left/Right, Home/End, Backspace, and Delete edit the query. Escape closes without moving. The picker starts on the section containing the cursor and reveals enclosing folds when jumping. In the desktop app, click a heading to jump. Opening the picker again reads the current text; it never inserts or changes note content.</p>
 <h3 id="generated-toc-sections">Generated TOC sections<a class="headerlink" href="#generated-toc-sections" title="Permanent link">&para;</a></h3>
 <p><code>:toc insert</code> inserts a generated section above the cursor's line, keeping the cursor on the original text. Move outside code blocks, lists, and tables before inserting:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="sb">```toc</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="s">**Table of contents**</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="s">- [Introduction](#introduction)</span>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="s">  - [Setup](#setup)</span>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="s">- [Usage](#usage)</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="sb">```</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="sb">```toc</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="s">**Table of contents**</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="s">- [Introduction](#introduction)</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="s">  - [Setup](#setup)</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="s">- [Usage](#usage)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="sb">```</span>
 </code></pre></div>
 <p>The contents render as Markdown in both apps. Headings inside code fences are excluded; duplicate headings receive distinct link anchors. Use <code>gd</code> in Vim mode or <code>Ctrl+]</code> on an entry to jump to its heading, revealing enclosing folds.</p>
 <p><code>:toc refresh</code> regenerates every existing <code>toc</code> section in the current note, replacing only the text between its fences. Each insert or refresh is one undoable change. Heading edits do not update a TOC automatically; refresh when needed. An unchanged refresh does not add an undo entry. To remove a TOC, delete its fenced section.</p>

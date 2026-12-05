@@ -700,6 +700,8 @@
       
         
       
+        
+      
     
     
     
@@ -816,6 +818,34 @@
     
   
     Organizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journal, daily notes and templates
   
 
     
@@ -1978,7 +2008,7 @@
 </ul>
 <p>Variable names:</p>
 <ul>
-<li>case-insensitive</li>
+<li>case-sensitive: <code>Total</code> and <code>total</code> are two names; autocomplete finds a name typed in any case and inserts its own spelling</li>
 <li>may include ASCII letters, digits, underscore, and spaces</li>
 <li>internal spaces are normalized (multiple spaces collapse)</li>
 <li><code>true</code>, <code>false</code>, <code>yes</code>, <code>no</code>, <code>on</code> and <code>off</code> are values, never names</li>
@@ -2079,7 +2109,7 @@ evaluating it; protected notes have no fields.</p>
 <p>Values exported by one note can be referenced in another using its note ID, as in wiki-links:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[[ID]].var_name
 </code></pre></div>
-<p><code>ID</code> is the note's full ID: its ULID, or <code>daily-YYYY-MM-DD</code> for a daily note. IDs are case-sensitive; the autocomplete inserts them. Variable name rules are identical to note-local variables (case-insensitive, spaces normalized).</p>
+<p><code>ID</code> is the note's full ID: its ULID, or <code>daily-YYYY-MM-DD</code> for a daily note. IDs are case-sensitive; the autocomplete inserts them. Variable name rules are identical to note-local variables (case-sensitive, spaces normalized).</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># Budget note  (ID: 01KP0YD099X9TQENYJQ1SE9X8V)
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>monthly_income := 5000

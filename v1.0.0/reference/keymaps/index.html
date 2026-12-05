@@ -700,6 +700,8 @@
       
         
       
+        
+      
     
     
     
@@ -816,6 +818,34 @@
     
   
     Organizing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journal, daily notes and templates
   
 
     
@@ -1556,6 +1586,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-f5-journal-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journal (F5, :journal; terminal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-box-template-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template box (:template; terminal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#command-bar-and-text-inputs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2009,6 +2061,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#journal-f5-journal-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Journal (F5, :journal; terminal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#template-box-template-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Template box (:template; terminal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#command-bar-and-text-inputs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2087,6 +2161,10 @@
 <tr>
 <td><code>F4</code> / <code>:info</code></td>
 <td>Current note information (from the editor)</td>
+</tr>
+<tr>
+<td><code>F5</code> / <code>:journal</code></td>
+<td>Journal: month calendar and the picked day (terminal; from the editor)</td>
 </tr>
 <tr>
 <td><code>F11</code> / <code>:read</code></td>
@@ -2313,6 +2391,10 @@
 <tr>
 <td><code>]e</code> / <code>[e</code></td>
 <td>Next / previous calc problem, with the reason</td>
+</tr>
+<tr>
+<td><code>]d</code> / <code>[d</code></td>
+<td>Next / previous daily note (<code>:day next</code> / <code>:day previous</code>)</td>
 </tr>
 <tr>
 <td><code>gx</code></td>
@@ -2786,8 +2868,8 @@ Use <strong>Insert latest</strong> or <strong>Copy latest</strong> for the reply
 </tbody>
 </table>
 <h2 id="date-picker-date-remind">Date picker (<code>:date</code>, <code>:remind</code>)<a class="headerlink" href="#date-picker-date-remind" title="Permanent link">&para;</a></h2>
-<p>Type a date or time (<code>tomorrow</code>, <code>next friday 10 pm</code>, <code>in 3 weeks</code>) in
-its input field. The preview uses the configured date/time formats. Invalid
+<p>Type a date or time (<code>tomorrow</code>, <code>next friday 10 pm</code>, <code>in 3 weeks</code>,
+<code>in 6 months</code>, <code>in 2 years</code>, <code>march 2028</code>, <code>2028</code>) in its input field. The preview uses the configured date/time formats. Invalid
 input stays open when confirmed; calendar navigation replaces typed input.</p>
 <table>
 <thead>
@@ -2810,6 +2892,10 @@ input stays open when confirmed; calendar navigation replaces typed input.</p>
 <td>Month</td>
 </tr>
 <tr>
+<td><code>Shift+PageUp</code> / <code>Shift+PageDown</code>; in the terminal also <code>[</code> / <code>]</code></td>
+<td>Year</td>
+</tr>
+<tr>
 <td><code>Alt+ArrowLeft</code> / <code>Alt+ArrowRight</code></td>
 <td>Hour</td>
 </tr>
@@ -2819,7 +2905,19 @@ input stays open when confirmed; calendar navigation replaces typed input.</p>
 </tr>
 <tr>
 <td><code>Tab</code> / <code>Shift+Tab</code></td>
-<td>Switch focus between input and calendar</td>
+<td>Next / previous field: input, date line, calendar, hour, minute (the terminal: input, date line, calendar)</td>
+</tr>
+<tr>
+<td><code>ArrowLeft</code> / <code>ArrowRight</code> on the date line</td>
+<td>Day, month or year, in the date format's order</td>
+</tr>
+<tr>
+<td><code>ArrowUp</code> / <code>ArrowDown</code> on the date line</td>
+<td>Step that day, month or year</td>
+</tr>
+<tr>
+<td><code>ArrowUp</code> / <code>ArrowDown</code> on the hour or minute</td>
+<td>Step it (desktop); <code>ArrowLeft</code> / <code>ArrowRight</code> move between the two</td>
 </tr>
 <tr>
 <td><code>Ctrl+T</code></td>
@@ -2839,6 +2937,78 @@ input stays open when confirmed; calendar navigation replaces typed input.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="journal-f5-journal-terminal">Journal (<code>F5</code>, <code>:journal</code>; terminal)<a class="headerlink" href="#journal-f5-journal-terminal" title="Permanent link">&para;</a></h2>
+<p>Opens on the day of the cursor line's reminder, else the open daily note's day, else today.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h</code> / <code>l</code>, <code>ArrowLeft</code> / <code>ArrowRight</code></td>
+<td>Previous / next day</td>
+</tr>
+<tr>
+<td><code>j</code> / <code>k</code>, <code>ArrowDown</code> / <code>ArrowUp</code></td>
+<td>Next / previous week</td>
+</tr>
+<tr>
+<td><code>PageUp</code> / <code>PageDown</code></td>
+<td>Previous / next month</td>
+</tr>
+<tr>
+<td><code>Shift+PageUp</code> / <code>Shift+PageDown</code>, <code>[</code> / <code>]</code></td>
+<td>Previous / next year</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Today</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>Open or create the picked day's daily note</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>Capture a line; <code>Enter</code> adds <code>- HH:MM text</code> to the picked day's daily note, <code>Esc</code> drops it</td>
+</tr>
+<tr>
+<td><code>Enter</code> / <code>Tab</code></td>
+<td>Into the day's list; there <code>j</code> / <code>k</code> pick, <code>Enter</code> opens, <code>Esc</code> returns</td>
+</tr>
+<tr>
+<td><code>q</code>, <code>Esc</code>, <code>F5</code></td>
+<td>Close</td>
+</tr>
+</tbody>
+</table>
+<h2 id="template-box-template-terminal">Template box (<code>:template</code>; terminal)<a class="headerlink" href="#template-box-template-terminal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tab</code></td>
+<td>Complete the template name</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>Take the name, or the field's answer; after the last one the note is made</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Cancel</td>
+</tr>
+</tbody>
+</table>
+<p>While a meeting template asks <strong>When</strong>, type a time as <code>:remind</code> reads one (<code>fri 14:00</code>, <code>in 2h</code>); empty is now, without a reminder. The desktop app asks the same in its prompt.</p>
 <h2 id="command-bar-and-text-inputs">Command bar and text inputs<a class="headerlink" href="#command-bar-and-text-inputs" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
