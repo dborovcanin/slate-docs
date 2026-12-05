@@ -243,8 +243,9 @@ input stays open when confirmed; calendar navigation replaces typed input.
 | `Shift+PageUp` / `Shift+PageDown`; in the terminal also `[` / `]` | Year |
 | `Alt+ArrowLeft` / `Alt+ArrowRight` | Hour |
 | `Alt+ArrowUp` / `Alt+ArrowDown` | Minute (1-minute steps) |
-| `Tab` / `Shift+Tab` | Next / previous field: input, calendar, hour, minute (the terminal: input and calendar) |
-| `ArrowUp` / `ArrowDown` on the hour or minute | Step it (desktop); `ArrowLeft` / `ArrowRight` move between the two |
+| `Tab` / `Shift+Tab` | Next / previous field: input, date line, calendar, hour, minute (the terminal: input and calendar) |
+| `ArrowLeft` / `ArrowRight` on the date line | Day, month or year, in the date format's order (desktop) |
+| `ArrowUp` / `ArrowDown` on the date line, hour or minute | Step the day, month, year, hour or minute (desktop); on the clock `ArrowLeft` / `ArrowRight` move between the two |
 | `Ctrl+T` | Toggle time for date insertion |
 | `Home` / `End`, `Ctrl+A` / `Ctrl+E` | Start / end of input |
 | `Backspace` / `Delete`, `Ctrl+W` / `Ctrl+U` | Edit input |
