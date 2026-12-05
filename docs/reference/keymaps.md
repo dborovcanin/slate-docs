@@ -231,8 +231,8 @@ Use **Insert latest** or **Copy latest** for the reply and **Stop** to cancel a 
 
 ## Date picker (`:date`, `:remind`)
 
-Type a date or time (`tomorrow`, `next friday 10 pm`, `in 3 weeks`) in
-its input field. The preview uses the configured date/time formats. Invalid
+Type a date or time (`tomorrow`, `next friday 10 pm`, `in 3 weeks`,
+`in 6 months`, `in 2 years`, `march 2028`, `2028`) in its input field. The preview uses the configured date/time formats. Invalid
 input stays open when confirmed; calendar navigation replaces typed input.
 
 | Key | Action |
@@ -240,6 +240,7 @@ input stays open when confirmed; calendar navigation replaces typed input.
 | `ArrowLeft` / `ArrowRight` | Move the input caret while typing; day when the calendar is focused |
 | `ArrowUp` / `ArrowDown` | Week when the calendar is focused |
 | `PageUp` / `PageDown`, `Ctrl+ArrowLeft` / `Ctrl+ArrowRight` | Month |
+| `Shift+PageUp` / `Shift+PageDown`; in the terminal also `[` / `]` | Year |
 | `Alt+ArrowLeft` / `Alt+ArrowRight` | Hour |
 | `Alt+ArrowUp` / `Alt+ArrowDown` | Minute (1-minute steps) |
 | `Tab` / `Shift+Tab` | Next / previous field: input, calendar, hour, minute (the terminal: input and calendar) |
@@ -258,6 +259,7 @@ Opens on the day of the cursor line's reminder, else the open daily note's day, 
 | `h` / `l`, `ArrowLeft` / `ArrowRight` | Previous / next day |
 | `j` / `k`, `ArrowDown` / `ArrowUp` | Next / previous week |
 | `PageUp` / `PageDown` | Previous / next month |
+| `Shift+PageUp` / `Shift+PageDown`, `[` / `]` | Previous / next year |
 | `t` | Today |
 | `d` | Open or create the picked day's daily note |
 | `a` | Capture a line; `Enter` adds `- HH:MM text` to the picked day's daily note, `Esc` drops it |
